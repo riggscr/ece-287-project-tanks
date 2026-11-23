@@ -55,9 +55,9 @@ module vga_driver_to_frame_buf	(
 	output		     [9:0]		LEDR,
 
 	//////////// PS2 //////////
-	//inout 		          		PS2_CLK,
+	inout 		          		PS2_CLK,
 	//inout 		          		PS2_CLK2,
-	//inout 		          		PS2_DAT,
+	inout 		          		PS2_DAT,
 	//inout 		          		PS2_DAT2,
 
 	//////////// SW //////////
@@ -147,17 +147,67 @@ vga_frame_driver my_frame_driver(
 	.the_vga_draw_frame_write_mem_data(the_vga_draw_frame_write_mem_data),
 	.the_vga_draw_frame_write_a_pixel(the_vga_draw_frame_write_a_pixel)
 );
-
 /* idx_location stores all the locations in the */
 reg [14:0] idx_location;
-reg [4:0] direction;
+
 reg [15:0] i;
 reg [9:0] xcoor;
 reg [9:0] ycoor;
-reg [9:0] prev_xcoor;
-reg [9:0] prev_ycoor;
+reg make_blue_box;
+reg make_red_box;
+reg blue_stop;
+reg red_stop;
+
+//blue step out
+reg step_en_in_main_blue;
+
+
+//red step out
+reg step_en_in_main_red;
+
+
+
+
 reg [7:0]S;
 reg [7:0]NS;
+
+// Blue Box Personalities
+wire [9:0] blueX;
+wire [9:0] blueY;
+wire [9:0] prev_BX;
+wire [9:0] prev_BY;
+wire [3:0] blue_dir_wire;
+wire [3:0] blue_direction;
+wire bdraw;
+wire b_erase;
+Blue_Tank my_Blue_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_blue), .blue_dir_wire(blue_dir_wire), .redX(redX), .redY(redY), .blueX(blueX), .blueY(blueY), 
+.prev_BX(prev_BX), .prev_BY(prev_BY), .blue_direction(blue_direction), .erase(b_erase));
+
+
+// Red Box Personalities
+wire [9:0] redX;
+wire [9:0] redY;
+wire [9:0] prev_RX;
+wire [9:0] prev_RY;
+wire [3:0] red_dir_wire;
+wire [3:0] red_direction;
+wire rdraw;
+wire r_erase;
+Red_Tank my_Red_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_red), .red_dir_wire(red_dir_wire), .blueX(blueX), .blueY(blueY), .redX(redX), .redY(redY), 
+.prev_RX(prev_RX), .prev_RY(prev_RY), .red_direction(red_direction),  .erase(r_erase));
+
+
+
+// tank agnostic
+reg [9:0] drawX;
+reg [9:0] drawY;
+//reg [3:0] key;
+
+
+//sprite instantiations
+btankmap bluesprite(drawX, drawY, blue_direction, bdraw);
+rtankmap redsprite(drawX, drawY, red_direction, rdraw);
+
 parameter 
 	START 			= 8'd0,
 	// W2M is write to memory
@@ -173,7 +223,8 @@ parameter
 
 parameter MEMORY_SIZE = 16'd19200; // 160*120 // Number of memory spots ... highly reduced since memory is slow
 parameter PIXEL_VIRTUAL_SIZE = 16'd4; // Pixels per spot - therefore 4x4 pixels are drawn per memory location
-
+parameter BOXV	= 10'd09; // vertical max length of box
+parameter BOXH = 10'd09; // horizontal max length of box
 /* ACTUAL VGA RESOLUTION */
 parameter VGA_WIDTH = 16'd640; 
 parameter VGA_HEIGHT = 16'd480;
@@ -184,69 +235,167 @@ parameter VIRTUAL_PIXEL_HEIGHT = VGA_HEIGHT/PIXEL_VIRTUAL_SIZE; // 120
 
 parameter
 	INIT = 8'd8,
-	KEY_SEL = 8'd9,
-	MOVE = 8'd10,
-	DRAW = 8'd11,
-	WAITD = 8'd12,
-	WAITU = 8'd13,
-	WAITL = 8'd14,
-	WAITR = 8'd15,
-	CLEANUP = 8'd16;
+	RESET = 8'd18,
+	BLUE_KEY_SEL = 8'd9,
+	RED_KEY_SEL = 8'd10,
+	MOVE = 8'd11,
+	BLUE_DRAW = 8'd12,
+	RED_DRAW = 8'd13,
+	BLUE_CLEANUP = 8'd19,
+	RED_CLEANUP = 8'd20,
+	WAIT_MOVE = 8'd21,
+	WAIT_MOVE_1 = 8'd22,
+	WAIT_MOVE_2 = 8'd23,
+	WAIT_MOVE_3 = 8'd24,
+	WAIT_MOVE_4 = 8'd25,
+	PATIENCE = 8'd26;
 
+	
+// Blue Tank Movements
+reg [3:0] blue_dir_reg;
+assign blue_dir_wire = blue_dir_reg;	
+
+// Red Tank Movements
+reg [3:0] red_dir_reg;
+assign red_dir_wire = red_dir_reg;
+
+
+wire [7:0] scan_code;
+wire scan_ready;
+
+reg key_handled;
+reg ignore_next;
+
+
+reg [2:0] frame_cnt;
+
+assign LEDR[7:0] = scan_code;
+assign LEDR[8]   = ignore_next;
+assign LEDR[9]   = scan_ready;
+
+//ps2 instantiation                                                        rst: gemini assumed active-low for SW[0] - may need to change
+ps2 my_keyboard(.clock_key(PS2_CLK), .data_key(PS2_DAT), .clock_fpga(clk), .reset(rst), .data_out(scan_code), .new_code(scan_ready));
+
+//ps2 code
+always @(posedge clk or negedge rst) begin
+	if(rst == 1'b0) begin
+		blue_dir_reg <= 4'd0;
+		red_dir_reg <= 4'd0;
+		key_handled <= 1'b0;
+		ignore_next <= 1'b0;
+	end
+	else begin
+		if(scan_ready && (!key_handled)) begin
+			key_handled <= 1'b1;
+			
+			if(scan_code == 8'hF0) begin
+				// Key released: flag the next incoming code to be ingonred
+				ignore_next <= 1'b1;
+			end
+			// Code following F0, clear the flag and do nothing
+			else if(ignore_next == 1'b1) begin
+				ignore_next <= 1'b0;
+				case(scan_code)
+					8'h1B : blue_dir_reg[0] <= 1'b0; // S released
+					8'h1D : blue_dir_reg[1] <= 1'b0; // W released
+					8'h1C : blue_dir_reg[2] <= 1'b0; // A released
+					8'h23 : blue_dir_reg[3] <= 1'b0; // D released
+					8'h42 : red_dir_reg[0]  <= 1'b0; // K released
+					8'h43 : red_dir_reg[1]  <= 1'b0; // I released
+					8'h3B : red_dir_reg[2]  <= 1'b0; // J released
+					8'h4B : red_dir_reg[3]  <= 1'b0; // L released
+				endcase
+			end
+			// Valid, fresh key press
+			else begin
+			
+// ------------------ BLUE ENCODINGS ------RED ENCODINGS ----------------------
+				case(scan_code)
+					8'h1B : blue_dir_reg[0] <= 1'b1; // S -> down
+					8'h1D : blue_dir_reg[1] <= 1'b1; // W -> up
+					8'h1C : blue_dir_reg[2] <= 1'b1; // A -> left
+					8'h23 : blue_dir_reg[3] <= 1'b1; // D -> right
+					8'h42 : red_dir_reg[0]  <= 1'b1; // K -> down
+					8'h43 : red_dir_reg[1]  <= 1'b1; // I -> up
+					8'h3B : red_dir_reg[2]  <= 1'b1; // J -> left
+					8'h4B : red_dir_reg[3]  <= 1'b1; // L -> right
+				endcase
+			end
+		end
+		else if(!scan_ready) begin
+			key_handled <= 1'b0;
+		end
+		
+	end	
+end	
+	
+	
+	
+// =========================== MAIN FSM =======================================
 always @ (posedge clk or negedge rst)
 	if(rst == 1'b0)
-		S <= INIT;
+		S <= RESET;
 	else
 		S <= NS;
 
 always @ (*)
 begin
 	case (S)
-		INIT: NS = KEY_SEL;
-		KEY_SEL: 
+		INIT: NS = RESET;
+		RESET:
 		begin
-			if(KEY[1] == 1'b0)
-				NS = WAITD;
-			else if(KEY[2] == 1'b0)
-				NS = WAITU;
-			else if(KEY[3] == 1'b0)
-				NS = WAITL;
-			else if(KEY[0] == 1'b0)
-				NS = WAITR;
+			if(idx_location == 15'd19199)
+				NS = WAIT_MOVE;
 			else
-				NS = KEY_SEL;
+				NS = RESET;
 		end
-		MOVE: NS = DRAW;
-		DRAW: NS = CLEANUP;
-		WAITD:
-		begin
-			if(KEY[1] == 1'b1)
-				NS = MOVE;
-			else 
-				NS = WAITD;
-		end
-		WAITU:
-		begin
-			if(KEY[2] == 1'b1)
-				NS = MOVE;
+		BLUE_DRAW: begin 
+				if(make_blue_box == 1'b1)
+					NS = BLUE_CLEANUP;
+				else
+					NS = BLUE_DRAW;
+				end
+		BLUE_CLEANUP: begin 
+					if(blue_stop == 1'b1)
+						NS = RED_DRAW;
+					else
+						NS = BLUE_CLEANUP;
+					end
+					
+		RED_DRAW: begin
+					if(make_red_box == 1'b1)
+					NS = RED_CLEANUP;
+				else
+					NS = RED_DRAW;
+				end
+				
+		RED_CLEANUP: begin 
+					if(red_stop == 1'b1)
+						NS = PATIENCE;
+					else
+						NS = RED_CLEANUP;
+					end
+		WAIT_MOVE: begin
+			if (frame_done == 1'b1) begin
+				if (frame_cnt == 3'd2) // move every 3 frames (adjust higher to slow down)
+					NS = WAIT_MOVE_1;
+				else
+					NS = PATIENCE;
+			end
 			else
-				NS = WAITU;
+				NS = WAIT_MOVE;
 		end
-		WAITL:
+		WAIT_MOVE_1: NS = WAIT_MOVE_2;
+		WAIT_MOVE_2: NS = WAIT_MOVE_3;
+		WAIT_MOVE_3: NS = WAIT_MOVE_4;
+		WAIT_MOVE_4: NS = BLUE_DRAW;
+		PATIENCE: 
 		begin
-			if(KEY[3] == 1'b1)
-				NS = MOVE;
+			if(frame_done == 1'b0)
+				NS = WAIT_MOVE;
 			else
-				NS = WAITL;
+				NS = PATIENCE;
 		end
-		WAITR:
-		begin
-			if(KEY[0] == 1'b1)
-				NS = MOVE;
-			else
-				NS = WAITR;
-		end
-		CLEANUP: NS = KEY_SEL;
 		default: NS = INIT;
 	endcase
 end
@@ -255,10 +404,17 @@ always @ (posedge clk or negedge rst)
 begin
 	if(rst == 1'b0)
 	begin
+		idx_location <= 15'd0;
 		xcoor <= 10'd0;
 		ycoor <= 10'd0;
-		prev_xcoor <= 10'd0;
-		prev_ycoor <= 10'd0;		
+		drawX <= 10'd0;
+		blue_stop <= 1'b0;
+		red_stop <= 1'b0;
+		drawY <= 10'd0;
+		make_blue_box <= 1'b0;
+		make_red_box <= 1'b0;
+		step_en_in_main_blue <= 1'b0;
+		step_en_in_main_red <= 1'b0;
 		the_vga_draw_frame_write_mem_address <= 15'd0;
 		the_vga_draw_frame_write_mem_data <= 24'd0;
 		the_vga_draw_frame_write_a_pixel <= 1'b0;
@@ -267,103 +423,249 @@ begin
 	begin
 		case (S)
 			INIT:
-			begin
-				idx_location <= 15'd120 * xcoor + ycoor;
+			begin			
+				idx_location <= 15'd0;
 				xcoor <= 10'd0;
 				ycoor <= 10'd0;
-				prev_xcoor <= 10'd0;
-				prev_ycoor <= 10'd0;
+				make_blue_box <= 1'b0;
+				blue_stop <= 1'b0;
+				drawX <= 10'd0;
+				drawY <= 10'd0;
+				make_red_box <= 1'b0;
+				red_stop <= 1'b0;
+				step_en_in_main_blue <= 1'b0;
+				step_en_in_main_red <= 1'b0;
 				the_vga_draw_frame_write_mem_address <= 15'd0;
 				the_vga_draw_frame_write_mem_data <= 24'd0;
 				the_vga_draw_frame_write_a_pixel <= 1'b0;
 			end
-			KEY_SEL: 
+			RESET:
 			begin
-				the_vga_draw_frame_write_a_pixel <= 1'b0;
-				if(KEY[1] == 1'b0)
-					direction <= 4'd0;
-				else if(KEY[2] == 1'd0)
-					direction <= 4'd1;
-				else if(KEY[3] == 1'd0)
-					direction <= 4'd2;
-				else if(KEY[0] == 1'd0)
-					direction <= 4'd3;
-			end
-			WAITU: the_vga_draw_frame_write_a_pixel <= 1'b0;
-			WAITD: the_vga_draw_frame_write_a_pixel <= 1'b0;
-			WAITL: the_vga_draw_frame_write_a_pixel <= 1'b0;
-			WAITR: the_vga_draw_frame_write_a_pixel <= 1'b0;
-			MOVE: 
-			begin
-					case (direction)
-						4'd0: //down
-						begin
-							//idx_location <= idx_location + 1'b1;
-							prev_xcoor <= xcoor;
-							prev_ycoor <= ycoor;							
-							ycoor <= (ycoor < 10'd119) ? ycoor + 1'b1 : ycoor;
-							the_vga_draw_frame_write_a_pixel <= 1'b0;
-						end
-						4'd1: //up
-						begin
-							//idx_location <= idx_location - 1'b1;
-							prev_xcoor <= xcoor;
-							prev_ycoor <= ycoor;
-							ycoor <= (ycoor > 10'd0) ? ycoor - 1'b1 : ycoor;
-							the_vga_draw_frame_write_a_pixel <= 1'b0;
-						end
-						4'd2: //left
-						begin
-							//idx_location <= idx_location - 15'd120;
-							prev_xcoor <= xcoor;
-							prev_ycoor <= ycoor;
-							xcoor <= (xcoor > 10'd0) ? xcoor - 1'b1 : xcoor;
-							the_vga_draw_frame_write_a_pixel <= 1'b0;
-						end
-						4'd3: //right
-						begin
-							//idx_location <= idx_location + 15'd120;
-							prev_xcoor <= xcoor;
-							prev_ycoor <= ycoor;
-							xcoor <= (xcoor < 10'd159) ? xcoor + 1'b1 : xcoor;
-							the_vga_draw_frame_write_a_pixel <= 1'b0;
-						end
-					endcase
-			end
-			DRAW:
+				the_vga_draw_frame_write_a_pixel <= 1'b1;
+				idx_location <= ((15'd120 * xcoor) + ycoor);
+				the_vga_draw_frame_write_mem_address <= ((15'd120 * xcoor) + ycoor);
+				
+				//orange border generation
+				if((xcoor < VIRTUAL_PIXEL_WIDTH) & (ycoor < 10'd2 | ycoor > 10'd117))
+					the_vga_draw_frame_write_mem_data <= 24'hFF781F;
+				else if((xcoor < 10'd2 | xcoor > 10'd157) & (ycoor < VIRTUAL_PIXEL_HEIGHT))
+					the_vga_draw_frame_write_mem_data <= 24'hFF781F;
+				else
+					the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
+				
+				//increment
+				if(xcoor != 10'd159 & ycoor == 10'd119)
 				begin
-					the_vga_draw_frame_write_mem_address <= 15'd120 * xcoor + ycoor;
-					the_vga_draw_frame_write_mem_data <= 24'h4A4AF7;
-					the_vga_draw_frame_write_a_pixel <= 1'b1;
+					xcoor <= xcoor + 1'b1;
+					ycoor <= 10'd0;
 				end
-			CLEANUP:
+				else if(xcoor == 10'd159 && ycoor == 10'd119) begin
+					xcoor <= xcoor;
+					ycoor <= ycoor;
+				end
+				else	
+					ycoor <= ycoor + 1'b1;
+			end
+			
+// --------------------------- BLUE DRAW --------------------------
+			BLUE_DRAW: begin
+				step_en_in_main_red <= 1'b0;
+				step_en_in_main_blue <= 1'b0;
+				the_vga_draw_frame_write_a_pixel <= 1'b1;
+					if(make_blue_box == 1'b0) begin
+						the_vga_draw_frame_write_mem_address <= (15'd120 * (blueX + drawX)) + (blueY + drawY);
+						if(bdraw == 1'b1)
+							the_vga_draw_frame_write_mem_data <= 24'h4A4AF7; // pick the blue
+						else
+							the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
+						
+						//Incrementing
+						if(drawX < (BOXH - 1'b1))
+							drawX <= drawX + 1'b1;
+						else begin
+							drawX <= 10'd0;
+							if(drawY < (BOXV - 1'b1))
+								drawY <= drawY + 1'b1;
+							else begin
+								make_blue_box <= 1'b1;
+								drawX <= 10'b0;
+								drawY <= 10'b0;
+							end
+						end
+					end
+				end
+				// --------------------- RED DRAW -----------------------------------------				
+				
+			RED_DRAW: begin
+				the_vga_draw_frame_write_a_pixel <= 1'b1;
+				if(make_red_box == 1'b0) begin
+					// RED BOX DRAW
+						the_vga_draw_frame_write_mem_address <= (15'd120 * (redX + drawX)) + (redY + drawY);
+						if(rdraw == 1'b1)
+							the_vga_draw_frame_write_mem_data <= 24'hED0909; // pick the red
+						else
+							the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
+						
+						// Incrementing
+						if(drawX < (BOXH - 1'b1))
+							drawX <= drawX + 1'b1;
+						else begin
+							drawX <= 10'd0;
+							if(drawY < (BOXV - 1'b1))
+								drawY <= drawY + 1'b1;
+							else begin
+								make_red_box <= 1'b1;
+								drawX <= 10'b0;
+								drawY <= 10'b0;
+							end
+						end
+					end
+			end
+// -------------------- BLUE CLEANUP -------------------------------------
+			BLUE_CLEANUP:
 				begin
-					case (direction)
-						4'd0: //down
-						begin
-							the_vga_draw_frame_write_mem_address <= 15'd120 * prev_xcoor + prev_ycoor;
-							the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
-							the_vga_draw_frame_write_a_pixel <= 1'b1;
-						end
-						4'd1: //up
-						begin
-							the_vga_draw_frame_write_mem_address <= 15'd120 * prev_xcoor + prev_ycoor;
-							the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
-							the_vga_draw_frame_write_a_pixel <= 1'b1;
-						end
-						4'd2: //left
-						begin
-							the_vga_draw_frame_write_mem_address <= 15'd120 * prev_xcoor + prev_ycoor;
-							the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
-							the_vga_draw_frame_write_a_pixel <= 1'b1;
-						end
-						4'd3: //right
-						begin
-							the_vga_draw_frame_write_mem_address <= 15'd120 * prev_xcoor + prev_ycoor;
-							the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
-							the_vga_draw_frame_write_a_pixel <= 1'b1;
-						end
-					endcase
+					if(blue_stop == 1'b0) begin
+						make_blue_box <= 1'b0;
+						the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
+						case (blue_direction)
+							4'd0: //down
+							begin
+								
+								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_BX + drawX)) + prev_BY;
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								if(drawX < (BOXH - 1'b1))
+									drawX <= drawX + 1'b1;
+								else begin
+									blue_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+							4'd1: //up
+							begin
+								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_BX + drawX)) + (prev_BY + BOXV - 1'b1);
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								if(drawX < (BOXH - 1'b1))
+									drawX <= drawX + 1'b1;
+								else begin
+									blue_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+							4'd2: //left
+							begin
+								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_BX + BOXH - 1'b1)) + (prev_BY + drawY);
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								if(drawY < (BOXV - 1'b1))
+									drawY <= drawY + 1'b1;
+								else begin
+									blue_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+							4'd3: //right
+							begin
+								the_vga_draw_frame_write_mem_address <= (15'd120 * prev_BX) + (prev_BY + drawY);
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								if(drawY < (BOXV - 1'b1))
+									drawY <= drawY + 1'b1;
+								else begin
+									blue_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+						endcase
+					end
+				end
+				
+// ------------------- RED CLEANUP ------------------------------------
+				RED_CLEANUP:
+				begin	
+					if(red_stop == 1'b0) begin
+						make_red_box <= 1'b0;
+						the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
+						case (red_direction)
+							4'd0: //down
+							begin
+								
+								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_RX + drawX)) + prev_RY;
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								
+								if(drawX < (BOXH - 1'b1))
+									drawX <= drawX + 1'b1;
+								else begin
+									red_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+							4'd1: //up
+							begin
+								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_RX + drawX)) + (prev_RY + BOXV - 1'b1);
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								if(drawX < (BOXH - 1'b1))
+									drawX <= drawX + 1'b1;
+								else begin
+									red_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+							4'd2: //left
+							begin
+								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_RX + BOXH - 1'b1)) + (prev_RY + drawY);
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								if(drawY < (BOXV - 1'b1))
+									drawY <= drawY + 1'b1;
+								else begin
+									red_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+							4'd3: //right
+							begin
+								the_vga_draw_frame_write_mem_address <= (15'd120 * prev_RX) + (prev_RY + drawY);
+								the_vga_draw_frame_write_a_pixel <= 1'b1;
+								if(drawY < (BOXV - 1'b1))
+									drawY <= drawY + 1'b1;
+								else begin
+									red_stop <= 1'b1;
+									drawX <= 10'b0;
+									drawY <= 10'b0;
+								end
+							end
+						endcase
+					end
+				end
+				WAIT_MOVE:
+				begin
+					the_vga_draw_frame_write_a_pixel <= 1'b0;
+					step_en_in_main_blue <= 1'b0;
+					step_en_in_main_red <= 1'b0;
+				end
+				WAIT_MOVE_1:
+				begin
+					blue_stop <= 1'b0;
+					red_stop <= 1'b0;
+					make_blue_box <= 1'b0;
+					make_red_box <= 1'b0;
+					the_vga_draw_frame_write_a_pixel <= 1'b0;
+					step_en_in_main_blue <= 1'b1;
+					step_en_in_main_red <= 1'b1;
+				end
+				WAIT_MOVE_2:
+				begin
+					step_en_in_main_blue <= 1'b0;
+					step_en_in_main_red <= 1'b0;
+				end
+				PATIENCE: begin
+					the_vga_draw_frame_write_a_pixel <= 1'b0;
+					if (frame_done == 1'b0)
+						frame_cnt <= (frame_cnt == 3'd2) ? 3'd0 : frame_cnt + 3'd1;
 				end
 		endcase
 	end
