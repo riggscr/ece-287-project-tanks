@@ -1,5 +1,11 @@
-module Blue_Tank(input rst, input clk,  input wire frame_done, input step_en, input [3:0] blue_dir_wire, output reg [9:0]blueX, output reg [9:0]blueY,
+module Blue_Tank(input rst, input clk,  input wire frame_done, input step_en_in_main, input game_reset, input [3:0] blue_dir_wire, input [9:0]redX, input [9:0]redY, input hit_reset, output reg [9:0]blueX, output reg [9:0]blueY,
 output reg [9:0]prev_BX, output reg [9:0]prev_BY, output wire[3:0] blue_direction, output wire erase);
+
+
+
+// frame_done is never used
+
+reg [2:0] key_sel_counter; // cooldown timer for key_sel, controls tank spin
 
 
 reg [1:0] S;
@@ -7,6 +13,18 @@ reg [1:0] NS;
 
 reg [3:0]blue_direction_reg;
 assign blue_direction = blue_direction_reg;
+
+
+wire [7:0] left_wall_x, left_wall_y, left_wall_depth, left_wall_width;
+wire [7:0] right_wall_x,  right_wall_y,  right_wall_depth,  right_wall_width;
+wire [7:0] top_wall_x,    top_wall_y,    top_wall_depth,    top_wall_width;
+wire [7:0] bottom_wall_x, bottom_wall_y, bottom_wall_depth, bottom_wall_width;
+
+left_wall			lw(left_wall_x, left_wall_y, left_wall_depth, left_wall_width);
+right_wall  rw(right_wall_x,  right_wall_y,  right_wall_depth,  right_wall_width);
+top_wall    tw(top_wall_x,    top_wall_y,    top_wall_depth,    top_wall_width);
+bottom_wall bw(bottom_wall_x, bottom_wall_y, bottom_wall_depth, bottom_wall_width);
+
 
 reg erase_reg;
 assign erase = erase_reg;
@@ -19,7 +37,9 @@ parameter
 
 always @ (posedge clk or negedge rst) begin
 	if(rst == 1'b0)
-		S <= DONE;
+		S <= START;
+	else if(game_reset == 1'b1)
+		S <= START;
 	else
 		S <= NS;
 end
@@ -27,9 +47,14 @@ end
 always @ (*) begin
 	case(S)
 		START: NS = DONE;
-		KEY_SEL: NS = MOVE;
+		KEY_SEL: begin
+					if(blue_dir_wire != 4'd0)
+						NS = MOVE;
+					else
+						NS = DONE;
+		end
 		MOVE : NS = DONE;
-		DONE :	if(step_en == 1'b1)
+		DONE :	if(step_en_in_main == 1'b1)
 				NS = KEY_SEL;
 			else
 				NS = DONE;
@@ -41,9 +66,29 @@ always @ (posedge clk or negedge rst) begin
 	if(rst == 1'b0) begin
 		blueX <= 10'd5;
 		blueY <= 10'd60;
-		prev_BX <= 10'd0;
-		prev_BY <= 10'd0;
-		blue_direction_reg <= 4'd3;
+		prev_BX <= 10'd5;
+		prev_BY <= 10'd60;
+		blue_direction_reg <= 4'd0;
+		key_sel_counter <= 3'd0;
+		erase_reg <= 1'b0;
+	end
+	else if(game_reset == 1'b1) begin
+		blueX <= 10'd5;
+		blueY <= 10'd60;
+		prev_BX <= 10'd5;
+		prev_BY <= 10'd60;
+		blue_direction_reg <= 4'd0;
+		key_sel_counter <= 3'd0;
+		erase_reg <= 1'b0;
+	end
+	else if(hit_reset == 1'b1)
+	begin	
+		blueX <= 10'd5;
+		blueY <= 10'd60;
+		prev_BX <= 10'd5;
+		prev_BY <= 10'd60;
+		blue_direction_reg <= 4'd0;
+		key_sel_counter <= 3'd0;
 		erase_reg <= 1'b0;
 	end
 	else begin
@@ -52,56 +97,143 @@ always @ (posedge clk or negedge rst) begin
 				begin
 					blueX <= 10'd5;
 					blueY <= 10'd60;
-					prev_BX <= 10'd0;
-					prev_BY <= 10'd0;
-					blue_direction_reg <= 4'd3;
+					prev_BX <= 10'd5;
+					prev_BY <= 10'd60;
+					blue_direction_reg <= 4'd0;
+					key_sel_counter <= 3'd0;
 					erase_reg <= 1'b0;
 				end
 			KEY_SEL: begin
-				if(blue_dir_wire != 4'd0) begin
-					erase_reg <= 1'b1;
-					if(blue_dir_wire[0] == 1'b1)
-						blue_direction_reg <= 4'd0;
-					else if(blue_dir_wire[1] == 1'd1)
-						blue_direction_reg <= 4'd1;
-					else if(blue_dir_wire[2] == 1'd1)
-						blue_direction_reg <= 4'd2;
-					else if(blue_dir_wire[3] == 1'd1)
-						blue_direction_reg <= 4'd3;
+				if(key_sel_counter == 3'd0) begin
+					key_sel_counter <= 3'd4;
+					if(blue_dir_wire != 4'd0) begin
+						erase_reg <= 1'b1;
+						/*if(blue_dir_wire[1] && blue_dir_wire[3])      // W & D -> northeast
+							blue_direction_reg <= 4'd4;
+						else if(blue_dir_wire[0] && blue_dir_wire[3]) // S & D -> southeast
+							blue_direction_reg <= 4'd5;
+						else if(blue_dir_wire[0] && blue_dir_wire[2]) // S & A -> southwest
+							blue_direction_reg <= 4'd6;
+						else if(blue_dir_wire[1] && blue_dir_wire[2]) // W & A -> northwest
+							blue_direction_reg <= 4'd7;
+						else if(blue_dir_wire[0] == 1'b1) // down
+							blue_direction_reg <= 4'd0;
+						else if(blue_dir_wire[1] == 1'd1) // up 
+							blue_direction_reg <= 4'd1;
+						else if(blue_dir_wire[2] == 1'd1) // left
+							blue_direction_reg <= 4'd2;
+						else if(blue_dir_wire[3] == 1'd1) // right
+							blue_direction_reg <= 4'd3;
+						end*/
+						if (blue_dir_wire[3]) // moving clockwise
+						begin
+							if(blue_direction_reg >= 4'd7)
+								blue_direction_reg <= 4'd0;
+							else
+								blue_direction_reg <= blue_direction_reg + 4'd1;
+						end
+						else if(blue_dir_wire[2]) // moving counter-clockwise
+						begin
+							if(blue_direction_reg == 4'd0)
+								blue_direction_reg <= 4'd7;
+							else
+								blue_direction_reg <= blue_direction_reg - 4'd1;
+						end
 					end
-				else 
-					erase_reg <= 1'b0;
+					else begin
+						erase_reg <= 1'b0;
+						prev_BX <= blueX;
+						prev_BY <= blueY;
+					end
+				end
+				else
+					key_sel_counter <= key_sel_counter - 3'd1;
 			end
 			MOVE: begin
-				case (blue_direction_reg)
-						4'd0: //down
+				if( // Wall collisions
+					(((blueX - left_wall_x) > 10'd2)    || (blue_direction_reg != 4'd4 && blue_direction_reg != 4'd3 && blue_direction_reg != 4'd5)) &&
+					(((blueX + 10'd9) < right_wall_x)   || (blue_direction_reg != 4'd0 && blue_direction_reg != 4'd7 && blue_direction_reg != 4'd1)) &&
+					(((blueY - top_wall_y) > 10'd2)     || (blue_direction_reg != 4'd6 && blue_direction_reg != 4'd7 && blue_direction_reg != 4'd5)) &&
+					(((blueY + 10'd9) < bottom_wall_y)  || (blue_direction_reg != 4'd2 && blue_direction_reg != 4'd1 && blue_direction_reg != 4'd3)) &&
+					// Red tank collisions
+					!((blue_direction_reg == 4'd2) && ((blueY + 10'd10) > redY) && ((blueY + 10'd1) < (redY + 10'd9)) && ((blueX + 10'd9) > redX) && (blueX < (redX + 10'd9))) &&
+					!((blue_direction_reg == 4'd6) && ((blueY - 10'd1) < (redY + 10'd9)) && ((blueY + 10'd8) > redY) && ((blueX + 10'd9) > redX) && (blueX < (redX + 10'd9))) &&
+					!((blue_direction_reg == 4'd4) && ((blueX - 10'd1) < (redX + 10'd9)) && ((blueX + 10'd8) > redX) && ((blueY + 10'd9) > redY) && (blueY < (redY + 10'd9))) &&
+					!((blue_direction_reg == 4'd0) && ((blueX + 10'd10) > redX) && ((blueX + 10'd1) < (redX + 10'd9)) && ((blueY + 10'd9) > redY) && (blueY < (redY + 10'd9))) &&
+					!((blue_direction_reg == 4'd7) && ((blueX + 10'd10) > redX) && ((blueX + 10'd1) < (redX + 10'd9)) && ((blueY - 10'd1) < (redY + 10'd9)) && ((blueY + 10'd8) > redY)) &&
+					!((blue_direction_reg == 4'd1) && ((blueX + 10'd10) > redX) && ((blueX + 10'd1) < (redX + 10'd9)) && ((blueY + 10'd10) > redY) && ((blueY + 10'd1) < (redY + 10'd9))) &&
+					!((blue_direction_reg == 4'd3) && ((blueX - 10'd1) < (redX + 10'd9)) && ((blueX + 10'd8) > redX) && ((blueY + 10'd10) > redY) && ((blueY + 10'd1) < (redY + 10'd9))) &&
+					!((blue_direction_reg == 4'd5) && ((blueX - 10'd1) < (redX + 10'd9)) && ((blueX + 10'd8) > redX) && ((blueY - 10'd1) < (redY + 10'd9)) && ((blueY + 10'd8) > redY))
+				) begin
+						if(blue_dir_wire[1] == 1'b1)
 						begin
-							prev_BX <= blueX;
-							prev_BY <= blueY;							
-							blueY <= (blueY < 10'd119) ? blueY + 1'b1 : blueY;
-						end
-						4'd1: //up
-						begin
-							prev_BX <= blueX;
-							prev_BY <= blueY;
-							blueY <= (blueY > 10'd0) ? blueY - 1'b1 : blueY;
-						end
-						4'd2: //left
-						begin
-							prev_BX <= blueX;
-							prev_BY <= blueY;
-							blueX <= (blueX > 10'd0) ? blueX - 1'b1 : blueX;
-						end
-						4'd3: //right
-						begin
-							prev_BX <= blueX;
-							prev_BY <= blueY;
-							blueX <= (blueX < 10'd159) ? blueX + 1'b1 : blueX;
-						end
-						//default:  erase_reg <= 1'b0;
-					endcase
+							case (blue_direction_reg) // default clockwise
+									4'd2: //down
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;							
+										blueY <= blueY + 1'd1;
+									end
+									4'd6: //up
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;
+										blueY <= blueY - 1'd1;
+									end
+									4'd4: //left
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;
+										blueX <= blueX - 1'd1;
+									end
+									4'd0: //right
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;
+										blueX <= blueX + 1'd1;
+									end
+									4'd7: //northeast
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;
+										blueX <= blueX + 1'd1;
+										blueY <= blueY - 1'd1;
+									end
+									4'd1: //southeast
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;
+										blueX <= blueX + 1'd1;
+										blueY <= blueY + 1'd1;
+									end
+									4'd3: //southwest
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;
+										blueX <= blueX - 1'd1;
+										blueY <= blueY + 1'd1;
+									end
+									4'd5: //northwest
+									begin
+										prev_BX <= blueX;
+										prev_BY <= blueY;
+										blueX <= blueX - 1'd1;
+										blueY <= blueY - 1'd1;
+									end
+								endcase
+							end
+					end
+				else begin
+					prev_BX <= blueX;
+					prev_BY <= blueY;
 				end
-				DONE: erase_reg <= 1'b0;
+				end
+				DONE:
+				begin
+					erase_reg <= 1'b0;					
+					//step_en_out_main <= 1'b0;
+					//step_en_in_main <= 1'b0;
+				end
 				default:  erase_reg <= 1'b0;
 		endcase
 	end

@@ -1,0 +1,40 @@
+okay, bullet richochet implementation.
+
+save previous direction (bullet path), 
+if bullet collides with wall,
+bullet path is now flipped.
+
+where should this be implemented?
+in the bullet modules?
+Yes.
+
+*can only richochet once*
+need a bullet collision counter.
+
+check if bullet is fired at 45 degree angle,
+bullet flies,
+bullet collides,
+collision counter ticks once,
+
+how to flip bullet path??
+if bullet hits a specific wall just flip the bullet direction,
+almost like if the wall was shooting the bullet.
+
+top wall:
+northeast -> southeast
+northwest -> southwest
+
+left wall:
+southwest -> southeast
+northwest -> northeast
+
+right wall:
+southeast -> southwest
+northeast -> northwest
+
+bottom wall:
+southeast -> northeast
+southwest -> northwest
+
+when bullet collides with wall, cleanup. 
+

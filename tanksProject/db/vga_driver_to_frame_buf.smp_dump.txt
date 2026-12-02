@@ -1,38 +1,38 @@
 
 State Machine - |vga_driver_to_frame_buf|S
-Name S.WAIT_2 S.WAIT_1 S.WAIT_MOVE S.RED_CLEANUP S.BLUE_CLEANUP S.INIT S.RED_DRAW S.BLUE_DRAW S.RESET 
-S.RESET 0 0 0 0 0 0 0 0 0 
-S.BLUE_DRAW 0 0 0 0 0 0 0 1 1 
-S.RED_DRAW 0 0 0 0 0 0 1 0 1 
-S.INIT 0 0 0 0 0 1 0 0 1 
-S.BLUE_CLEANUP 0 0 0 0 1 0 0 0 1 
-S.RED_CLEANUP 0 0 0 1 0 0 0 0 1 
-S.WAIT_MOVE 0 0 1 0 0 0 0 0 1 
-S.WAIT_1 0 1 0 0 0 0 0 0 1 
-S.WAIT_2 1 0 0 0 0 0 0 0 1 
+Name S.FLAG_DRAW S.RB_CLEANUP S.RB_DRAW S.BB_CLEANUP S.BB_DRAW S.PATIENCE S.WAIT_MOVE_4 S.WAIT_MOVE_3 S.WAIT_MOVE_2 S.WAIT_MOVE_1 S.WAIT_MOVE S.RED_CLEANUP S.BLUE_CLEANUP S.INIT S.RED_DRAW S.BLUE_DRAW S.RESET S.BULLET_FLY 
+S.RESET 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
+S.BLUE_DRAW 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 0 
+S.RED_DRAW 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 
+S.INIT 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 
+S.BLUE_CLEANUP 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 1 0 
+S.RED_CLEANUP 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 
+S.WAIT_MOVE 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0 
+S.WAIT_MOVE_1 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 1 0 
+S.WAIT_MOVE_2 0 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 1 0 
+S.WAIT_MOVE_3 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 1 0 
+S.WAIT_MOVE_4 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 1 0 
+S.PATIENCE 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 1 0 
+S.BB_DRAW 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0 
+S.BB_CLEANUP 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 1 0 
+S.RB_DRAW 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 
+S.RB_CLEANUP 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 
+S.FLAG_DRAW 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 
+S.BULLET_FLY 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 
 
-State Machine - |vga_driver_to_frame_buf|red_dir_reg
-Name red_dir_reg.0000 red_dir_reg.1000 red_dir_reg.0100 red_dir_reg.0010 red_dir_reg.0001 
-red_dir_reg.0000 0 0 0 0 0 
-red_dir_reg.0001 1 0 0 0 1 
-red_dir_reg.0010 1 0 0 1 0 
-red_dir_reg.0100 1 0 1 0 0 
-red_dir_reg.1000 1 1 0 0 0 
+State Machine - |vga_driver_to_frame_buf|redbullet:my_red_bullet|S
+Name S.START S.FIRE S.DONE S.TRAVEL 
+S.DONE 0 0 0 0 
+S.FIRE 0 1 1 0 
+S.TRAVEL 0 0 1 1 
+S.START 1 0 1 0 
 
-State Machine - |vga_driver_to_frame_buf|blue_dir_reg
-Name blue_dir_reg.0000 blue_dir_reg.1000 blue_dir_reg.0100 blue_dir_reg.0010 blue_dir_reg.0001 
-blue_dir_reg.0000 0 0 0 0 0 
-blue_dir_reg.0001 1 0 0 0 1 
-blue_dir_reg.0010 1 0 0 1 0 
-blue_dir_reg.0100 1 0 1 0 0 
-blue_dir_reg.1000 1 1 0 0 0 
-
-State Machine - |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|red_direction_reg
-Name red_direction_reg.0011 red_direction_reg.0000 red_direction_reg.0001 red_direction_reg.0010 
-red_direction_reg.0010 0 0 0 0 
-red_direction_reg.0001 0 0 1 1 
-red_direction_reg.0000 0 1 0 1 
-red_direction_reg.0011 1 0 0 1 
+State Machine - |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|S
+Name S.START S.FIRE S.DONE S.TRAVEL 
+S.DONE 0 0 0 0 
+S.FIRE 0 1 1 0 
+S.TRAVEL 0 0 1 1 
+S.START 1 0 1 0 
 
 State Machine - |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|S
 Name S.START S.MOVE S.KEY_SEL S.DONE 
@@ -41,19 +41,12 @@ S.KEY_SEL 0 0 1 1
 S.MOVE 0 1 0 1 
 S.START 1 0 0 1 
 
-State Machine - |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|blue_direction_reg
-Name blue_direction_reg.0000 blue_direction_reg.0010 blue_direction_reg.0001 blue_direction_reg.0011 
-blue_direction_reg.0011 0 0 0 0 
-blue_direction_reg.0001 0 0 1 1 
-blue_direction_reg.0010 0 1 0 1 
-blue_direction_reg.0000 1 0 0 1 
-
 State Machine - |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|S
-Name S.START S.MOVE S.KEY_SEL S.DONE 
-S.DONE 0 0 0 0 
+Name S.DONE S.MOVE S.KEY_SEL S.START 
+S.START 0 0 0 0 
 S.KEY_SEL 0 0 1 1 
 S.MOVE 0 1 0 1 
-S.START 1 0 0 1 
+S.DONE 1 0 0 1 
 
 State Machine - |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|wr_id
 Name wr_id.MEM_INIT_WRITE wr_id.MEM_M0_WRITE_M1_READ wr_id.MEM_M0_READ_M1_WRITE 
