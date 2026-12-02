@@ -1,6 +1,6 @@
 Assembler report for vga_driver_to_frame_buf
-Sat Nov 28 13:57:00 2026
-Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+Mon Nov 30 14:49:10 2026
+Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
 ---------------------
@@ -10,7 +10,7 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
   2. Assembler Summary
   3. Assembler Settings
   4. Assembler Generated Files
-  5. Assembler Device Options: C:/tanksProject/output_files/vga_driver_to_frame_buf.sof
+  5. Assembler Device Options: M:/tanksProject/tanksProject/output_files/vga_driver_to_frame_buf.sof
   6. Assembler Messages
 
 
@@ -18,7 +18,7 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2023  Intel Corporation. All rights reserved.
+Copyright (C) 2024  Intel Corporation. All rights reserved.
 Your use of Intel Corporation's design tools, logic functions 
 and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
@@ -38,7 +38,7 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------------------------+
 ; Assembler Summary                                             ;
 +-----------------------+---------------------------------------+
-; Assembler Status      ; Successful - Sat Nov 28 13:57:00 2026 ;
+; Assembler Status      ; Successful - Mon Nov 30 14:49:10 2026 ;
 ; Revision Name         ; vga_driver_to_frame_buf               ;
 ; Top-level Entity Name ; vga_driver_to_frame_buf               ;
 ; Family                ; Cyclone V                             ;
@@ -53,23 +53,23 @@ https://fpgasoftware.intel.com/eula.
 +--------+---------+---------------+
 
 
-+----------------------------------------------------------+
-; Assembler Generated Files                                ;
-+----------------------------------------------------------+
-; File Name                                                ;
-+----------------------------------------------------------+
-; C:/tanksProject/output_files/vga_driver_to_frame_buf.sof ;
-+----------------------------------------------------------+
++-----------------------------------------------------------------------+
+; Assembler Generated Files                                             ;
++-----------------------------------------------------------------------+
+; File Name                                                             ;
++-----------------------------------------------------------------------+
+; M:/tanksProject/tanksProject/output_files/vga_driver_to_frame_buf.sof ;
++-----------------------------------------------------------------------+
 
 
-+------------------------------------------------------------------------------------+
-; Assembler Device Options: C:/tanksProject/output_files/vga_driver_to_frame_buf.sof ;
-+----------------+-------------------------------------------------------------------+
-; Option         ; Setting                                                           ;
-+----------------+-------------------------------------------------------------------+
-; JTAG usercode  ; 0x04E2CB31                                                        ;
-; Checksum       ; 0x04E2CB31                                                        ;
-+----------------+-------------------------------------------------------------------+
++-------------------------------------------------------------------------------------------------+
+; Assembler Device Options: M:/tanksProject/tanksProject/output_files/vga_driver_to_frame_buf.sof ;
++----------------+--------------------------------------------------------------------------------+
+; Option         ; Setting                                                                        ;
++----------------+--------------------------------------------------------------------------------+
+; JTAG usercode  ; 0x04EDD34C                                                                     ;
+; Checksum       ; 0x04EDD34C                                                                     ;
++----------------+--------------------------------------------------------------------------------+
 
 
 +--------------------+
@@ -77,14 +77,14 @@ https://fpgasoftware.intel.com/eula.
 +--------------------+
 Info: *******************************************************************
 Info: Running Quartus Prime Assembler
-    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Sat Nov 28 13:56:51 2026
+    Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+    Info: Processing started: Mon Nov 30 14:49:04 2026
 Info: Command: quartus_asm --read_settings_files=off --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
 Info (115030): Assembler is generating device programming files
 Info: Quartus Prime Assembler was successful. 0 errors, 0 warnings
-    Info: Peak virtual memory: 4912 megabytes
-    Info: Processing ended: Sat Nov 28 13:57:01 2026
-    Info: Elapsed time: 00:00:10
-    Info: Total CPU time (on all processors): 00:00:10
+    Info: Peak virtual memory: 5273 megabytes
+    Info: Processing ended: Mon Nov 30 14:49:10 2026
+    Info: Elapsed time: 00:00:06
+    Info: Total CPU time (on all processors): 00:00:05
 
 

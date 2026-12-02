@@ -1,10 +1,10 @@
-Analysis & Synthesis Status : Successful - Sun Nov 29 22:56:54 2026
-Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+Analysis & Synthesis Status : Successful - Mon Nov 30 14:43:43 2026
+Quartus Prime Version : 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 Revision Name : vga_driver_to_frame_buf
 Top-level Entity Name : vga_driver_to_frame_buf
 Family : Cyclone V
 Logic utilization (in ALMs) : N/A
-Total registers : 468
+Total registers : 467
 Total pins : 84
 Total virtual pins : 0
 Total block memory bits : 2,359,296

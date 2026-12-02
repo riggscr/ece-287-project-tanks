@@ -1,6 +1,6 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Sun Nov 29 22:56:54 2026
-Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+Mon Nov 30 14:43:44 2026
+Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
 ---------------------
@@ -114,7 +114,7 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2023  Intel Corporation. All rights reserved.
+Copyright (C) 2024  Intel Corporation. All rights reserved.
 Your use of Intel Corporation's design tools, logic functions 
 and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
@@ -134,13 +134,13 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Sun Nov 29 22:56:54 2026          ;
-; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Analysis & Synthesis Status     ; Successful - Mon Nov 30 14:43:43 2026          ;
+; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
 ; Family                          ; Cyclone V                                      ;
 ; Logic utilization (in ALMs)     ; N/A                                            ;
-; Total registers                 ; 468                                            ;
+; Total registers                 ; 467                                            ;
 ; Total pins                      ; 84                                             ;
 ; Total virtual pins              ; 0                                              ;
 ; Total block memory bits         ; 2,359,296                                      ;
@@ -247,11 +247,11 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 12          ;
-; Maximum allowed            ; 12          ;
+; Number detected on machine ; 28          ;
+; Maximum allowed            ; 16          ;
 ;                            ;             ;
-; Average used               ; 1.00        ;
-; Maximum used               ; 12          ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 16          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
@@ -262,7 +262,7 @@ https://fpgasoftware.intel.com/eula.
 ;     Processor 6            ;   0.0%      ;
 ;     Processor 7            ;   0.0%      ;
 ;     Processor 8            ;   0.0%      ;
-;     Processors 9-12        ;   0.0%      ;
+;     Processors 9-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -271,27 +271,27 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------+-----------------+----------------------------------+---------------------------------------------------------------------------------+---------+
 ; File Name with User-Entered Path ; Used in Netlist ; File Type                        ; File Name with Absolute Path                                                    ; Library ;
 +----------------------------------+-----------------+----------------------------------+---------------------------------------------------------------------------------+---------+
-; flagmap.v                        ; yes             ; User Verilog HDL File            ; C:/tanksProject/flagmap.v                                                       ;         ;
-; redbullet.v                      ; yes             ; User Verilog HDL File            ; C:/tanksProject/redbullet.v                                                     ;         ;
-; left_wall.v                      ; yes             ; User Verilog HDL File            ; C:/tanksProject/left_wall.v                                                     ;         ;
-; Red_Tank.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/Red_Tank.v                                                      ;         ;
-; Blue_Tank.v                      ; yes             ; User Verilog HDL File            ; C:/tanksProject/Blue_Tank.v                                                     ;         ;
-; desert.mif                       ; yes             ; User Memory Initialization File  ; C:/tanksProject/desert.mif                                                      ;         ;
-; verificare.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/verificare.v                                                    ;         ;
-; SIPO.v                           ; yes             ; User Verilog HDL File            ; C:/tanksProject/SIPO.v                                                          ;         ;
-; ps2.v                            ; yes             ; User Verilog HDL File            ; C:/tanksProject/ps2.v                                                           ;         ;
-; latch_D_ck.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/latch_D_ck.v                                                    ;         ;
-; vga_frame_driver.v               ; yes             ; User Verilog HDL File            ; C:/tanksProject/vga_frame_driver.v                                              ;         ;
-; vga_frame.v                      ; yes             ; User Wizard-Generated File       ; C:/tanksProject/vga_frame.v                                                     ;         ;
-; debounce.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/debounce.v                                                      ;         ;
-; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File            ; C:/tanksProject/vga_driver_to_frame_buf.v                                       ;         ;
-; vga_driver.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/vga_driver.v                                                    ;         ;
-; btankmap.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/btankmap.v                                                      ;         ;
-; rtankmap.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/rtankmap.v                                                      ;         ;
-; right_wall.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/right_wall.v                                                    ;         ;
-; top_wall.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/top_wall.v                                                      ;         ;
-; bottom_wall.v                    ; yes             ; User Verilog HDL File            ; C:/tanksProject/bottom_wall.v                                                   ;         ;
-; bluebullet.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/bluebullet.v                                                    ;         ;
+; flagmap.v                        ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/flagmap.v                                          ;         ;
+; redbullet.v                      ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/redbullet.v                                        ;         ;
+; left_wall.v                      ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/left_wall.v                                        ;         ;
+; Red_Tank.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/Red_Tank.v                                         ;         ;
+; Blue_Tank.v                      ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/Blue_Tank.v                                        ;         ;
+; desert.mif                       ; yes             ; User Memory Initialization File  ; M:/tanksProject/tanksProject/desert.mif                                         ;         ;
+; verificare.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/verificare.v                                       ;         ;
+; SIPO.v                           ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/SIPO.v                                             ;         ;
+; ps2.v                            ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/ps2.v                                              ;         ;
+; latch_D_ck.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/latch_D_ck.v                                       ;         ;
+; vga_frame_driver.v               ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/vga_frame_driver.v                                 ;         ;
+; vga_frame.v                      ; yes             ; User Wizard-Generated File       ; M:/tanksProject/tanksProject/vga_frame.v                                        ;         ;
+; debounce.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/debounce.v                                         ;         ;
+; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v                          ;         ;
+; vga_driver.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/vga_driver.v                                       ;         ;
+; btankmap.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/btankmap.v                                         ;         ;
+; rtankmap.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/rtankmap.v                                         ;         ;
+; right_wall.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/right_wall.v                                       ;         ;
+; top_wall.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/top_wall.v                                         ;         ;
+; bottom_wall.v                    ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/bottom_wall.v                                      ;         ;
+; bluebullet.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/bluebullet.v                                       ;         ;
 ; altsyncram.tdf                   ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf        ;         ;
 ; stratix_ram_block.inc            ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/stratix_ram_block.inc ;         ;
 ; lpm_mux.inc                      ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_mux.inc           ;         ;
@@ -301,10 +301,10 @@ https://fpgasoftware.intel.com/eula.
 ; altrom.inc                       ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altrom.inc            ;         ;
 ; altram.inc                       ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altram.inc            ;         ;
 ; altdpram.inc                     ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altdpram.inc          ;         ;
-; db/altsyncram_5ko1.tdf           ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/altsyncram_5ko1.tdf                                          ;         ;
-; db/decode_8la.tdf                ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/decode_8la.tdf                                               ;         ;
-; db/decode_11a.tdf                ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/decode_11a.tdf                                               ;         ;
-; db/mux_6hb.tdf                   ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/mux_6hb.tdf                                                  ;         ;
+; db/altsyncram_5ko1.tdf           ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf                             ;         ;
+; db/decode_8la.tdf                ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/decode_8la.tdf                                  ;         ;
+; db/decode_11a.tdf                ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/decode_11a.tdf                                  ;         ;
+; db/mux_6hb.tdf                   ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/mux_6hb.tdf                                     ;         ;
 +----------------------------------+-----------------+----------------------------------+---------------------------------------------------------------------------------+---------+
 
 
@@ -313,16 +313,16 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+----------------+
 ; Resource                                    ; Usage          ;
 +---------------------------------------------+----------------+
-; Estimate of Logic utilization (ALMs needed) ; 2244           ;
+; Estimate of Logic utilization (ALMs needed) ; 2352           ;
 ;                                             ;                ;
-; Combinational ALUT usage for logic          ; 3774           ;
-;     -- 7 input functions                    ; 62             ;
-;     -- 6 input functions                    ; 640            ;
-;     -- 5 input functions                    ; 529            ;
-;     -- 4 input functions                    ; 604            ;
-;     -- <=3 input functions                  ; 1939           ;
+; Combinational ALUT usage for logic          ; 3943           ;
+;     -- 7 input functions                    ; 60             ;
+;     -- 6 input functions                    ; 688            ;
+;     -- 5 input functions                    ; 547            ;
+;     -- 4 input functions                    ; 668            ;
+;     -- <=3 input functions                  ; 1980           ;
 ;                                             ;                ;
-; Dedicated logic registers                   ; 468            ;
+; Dedicated logic registers                   ; 467            ;
 ;                                             ;                ;
 ; I/O pins                                    ; 84             ;
 ; Total MLAB memory bits                      ; 0              ;
@@ -331,9 +331,9 @@ https://fpgasoftware.intel.com/eula.
 ; Total DSP Blocks                            ; 0              ;
 ;                                             ;                ;
 ; Maximum fan-out node                        ; CLOCK_50~input ;
-; Maximum fan-out                             ; 756            ;
-; Total fan-out                               ; 20730          ;
-; Average fan-out                             ; 4.41           ;
+; Maximum fan-out                             ; 755            ;
+; Total fan-out                               ; 21399          ;
+; Average fan-out                             ; 4.40           ;
 +---------------------------------------------+----------------+
 
 
@@ -342,10 +342,10 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
 ; Compilation Hierarchy Node                   ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                                                          ; Entity Name             ; Library Name ;
 +----------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------+--------------+
-; |vga_driver_to_frame_buf                     ; 3774 (1831)         ; 468 (135)                 ; 2359296           ; 0          ; 84   ; 0            ; |vga_driver_to_frame_buf                                                                                                                                                     ; vga_driver_to_frame_buf ; work         ;
-;    |Blue_Tank:my_Blue_Tank|                  ; 289 (289)           ; 50 (50)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank                                                                                                                              ; Blue_Tank               ; work         ;
-;    |Red_Tank:my_Red_Tank|                    ; 216 (216)           ; 49 (49)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank                                                                                                                                ; Red_Tank                ; work         ;
-;    |bluebullet:my_blue_bullet|               ; 507 (507)           ; 50 (50)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet                                                                                                                           ; bluebullet              ; work         ;
+; |vga_driver_to_frame_buf                     ; 3943 (1833)         ; 467 (134)                 ; 2359296           ; 0          ; 84   ; 0            ; |vga_driver_to_frame_buf                                                                                                                                                     ; vga_driver_to_frame_buf ; work         ;
+;    |Blue_Tank:my_Blue_Tank|                  ; 338 (338)           ; 50 (50)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank                                                                                                                              ; Blue_Tank               ; work         ;
+;    |Red_Tank:my_Red_Tank|                    ; 244 (244)           ; 49 (49)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank                                                                                                                                ; Red_Tank                ; work         ;
+;    |bluebullet:my_blue_bullet|               ; 573 (573)           ; 50 (50)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet                                                                                                                           ; bluebullet              ; work         ;
 ;    |btankmap:bluesprite|                     ; 18 (18)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|btankmap:bluesprite                                                                                                                                 ; btankmap                ; work         ;
 ;    |flagmap:flagsprite|                      ; 6 (6)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|flagmap:flagsprite                                                                                                                                  ; flagmap                 ; work         ;
 ;    |ps2:my_keyboard|                         ; 38 (3)              ; 45 (0)                    ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|ps2:my_keyboard                                                                                                                                     ; ps2                     ; work         ;
@@ -354,8 +354,8 @@ https://fpgasoftware.intel.com/eula.
 ;       |latch_D_ck:ldate|                     ; 0 (0)               ; 1 (1)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|ps2:my_keyboard|latch_D_ck:ldate                                                                                                                    ; latch_D_ck              ; work         ;
 ;       |latch_D_ck:out|                       ; 0 (0)               ; 1 (1)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|ps2:my_keyboard|latch_D_ck:out                                                                                                                      ; latch_D_ck              ; work         ;
 ;       |verificare:ver|                       ; 1 (1)               ; 1 (1)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|ps2:my_keyboard|verificare:ver                                                                                                                      ; verificare              ; work         ;
-;    |redbullet:my_red_bullet|                 ; 501 (501)           ; 50 (50)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|redbullet:my_red_bullet                                                                                                                             ; redbullet               ; work         ;
-;    |rtankmap:redsprite|                      ; 69 (69)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|rtankmap:redsprite                                                                                                                                  ; rtankmap                ; work         ;
+;    |redbullet:my_red_bullet|                 ; 522 (522)           ; 50 (50)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|redbullet:my_red_bullet                                                                                                                             ; redbullet               ; work         ;
+;    |rtankmap:redsprite|                      ; 72 (72)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|rtankmap:redsprite                                                                                                                                  ; rtankmap                ; work         ;
 ;    |vga_frame_driver:my_frame_driver|        ; 299 (214)           ; 89 (62)                   ; 2359296           ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver                                                                                                                    ; vga_frame_driver        ; work         ;
 ;       |vga_driver:the_vga|                   ; 37 (37)             ; 21 (21)                   ; 0                 ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_driver:the_vga                                                                                                 ; vga_driver              ; work         ;
 ;       |vga_frame:the_vga_draw_frame|         ; 32 (0)              ; 2 (0)                     ; 786432            ; 0          ; 0    ; 0            ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame                                                                                       ; vga_frame               ; work         ;
@@ -390,30 +390,29 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 
 
 Encoding Type:  One-Hot
-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; State Machine - |vga_driver_to_frame_buf|S                                                                                                                                                                                                                                  ;
-+----------------+-------------+--------------+-----------+--------------+-----------+------------+---------------+---------------+---------------+---------------+-------------+---------------+----------------+--------+------------+-------------+---------+--------------+
-; Name           ; S.FLAG_DRAW ; S.RB_CLEANUP ; S.RB_DRAW ; S.BB_CLEANUP ; S.BB_DRAW ; S.PATIENCE ; S.WAIT_MOVE_4 ; S.WAIT_MOVE_3 ; S.WAIT_MOVE_2 ; S.WAIT_MOVE_1 ; S.WAIT_MOVE ; S.RED_CLEANUP ; S.BLUE_CLEANUP ; S.INIT ; S.RED_DRAW ; S.BLUE_DRAW ; S.RESET ; S.BULLET_FLY ;
-+----------------+-------------+--------------+-----------+--------------+-----------+------------+---------------+---------------+---------------+---------------+-------------+---------------+----------------+--------+------------+-------------+---------+--------------+
-; S.RESET        ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 0       ; 0            ;
-; S.BLUE_DRAW    ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 1           ; 1       ; 0            ;
-; S.RED_DRAW     ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 1          ; 0           ; 1       ; 0            ;
-; S.INIT         ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 1      ; 0          ; 0           ; 1       ; 0            ;
-; S.BLUE_CLEANUP ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 1              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.RED_CLEANUP  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 1             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.WAIT_MOVE    ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 1           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.WAIT_MOVE_1  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 1             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.WAIT_MOVE_2  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 1             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.WAIT_MOVE_3  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 1             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.WAIT_MOVE_4  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 1             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.PATIENCE     ; 0           ; 0            ; 0         ; 0            ; 0         ; 1          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.BB_DRAW      ; 0           ; 0            ; 0         ; 0            ; 1         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.BB_CLEANUP   ; 0           ; 0            ; 0         ; 1            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.RB_DRAW      ; 0           ; 0            ; 1         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.RB_CLEANUP   ; 0           ; 1            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.FLAG_DRAW    ; 1           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 0            ;
-; S.BULLET_FLY   ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ; 1            ;
-+----------------+-------------+--------------+-----------+--------------+-----------+------------+---------------+---------------+---------------+---------------+-------------+---------------+----------------+--------+------------+-------------+---------+--------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |vga_driver_to_frame_buf|S                                                                                                                                                                                                                   ;
++----------------+-------------+--------------+-----------+--------------+-----------+------------+---------------+---------------+---------------+---------------+-------------+---------------+----------------+--------+------------+-------------+---------+
+; Name           ; S.FLAG_DRAW ; S.RB_CLEANUP ; S.RB_DRAW ; S.BB_CLEANUP ; S.BB_DRAW ; S.PATIENCE ; S.WAIT_MOVE_4 ; S.WAIT_MOVE_3 ; S.WAIT_MOVE_2 ; S.WAIT_MOVE_1 ; S.WAIT_MOVE ; S.RED_CLEANUP ; S.BLUE_CLEANUP ; S.INIT ; S.RED_DRAW ; S.BLUE_DRAW ; S.RESET ;
++----------------+-------------+--------------+-----------+--------------+-----------+------------+---------------+---------------+---------------+---------------+-------------+---------------+----------------+--------+------------+-------------+---------+
+; S.RESET        ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 0       ;
+; S.BLUE_DRAW    ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 1           ; 1       ;
+; S.RED_DRAW     ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 1          ; 0           ; 1       ;
+; S.INIT         ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 1      ; 0          ; 0           ; 1       ;
+; S.BLUE_CLEANUP ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 1              ; 0      ; 0          ; 0           ; 1       ;
+; S.RED_CLEANUP  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 1             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.WAIT_MOVE    ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 1           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.WAIT_MOVE_1  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 1             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.WAIT_MOVE_2  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 1             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.WAIT_MOVE_3  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 1             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.WAIT_MOVE_4  ; 0           ; 0            ; 0         ; 0            ; 0         ; 0          ; 1             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.PATIENCE     ; 0           ; 0            ; 0         ; 0            ; 0         ; 1          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.BB_DRAW      ; 0           ; 0            ; 0         ; 0            ; 1         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.BB_CLEANUP   ; 0           ; 0            ; 0         ; 1            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.RB_DRAW      ; 0           ; 0            ; 1         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.RB_CLEANUP   ; 0           ; 1            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
+; S.FLAG_DRAW    ; 1           ; 0            ; 0         ; 0            ; 0         ; 0          ; 0             ; 0             ; 0             ; 0             ; 0           ; 0             ; 0              ; 0      ; 0          ; 0           ; 1       ;
++----------------+-------------+--------------+-----------+--------------+-----------+------------+---------------+---------------+---------------+---------------+-------------+---------------+----------------+--------+------------+-------------+---------+
 
 
 Encoding Type:  One-Hot
@@ -808,6 +807,7 @@ Encoding Type:  One-Hot
 ; S~6                                                    ; Lost fanout                                       ;
 ; S~7                                                    ; Lost fanout                                       ;
 ; S~8                                                    ; Lost fanout                                       ;
+; S~9                                                    ; Lost fanout                                       ;
 ; S~10                                                   ; Lost fanout                                       ;
 ; S~11                                                   ; Lost fanout                                       ;
 ; redbullet:my_red_bullet|S~4                            ; Lost fanout                                       ;
@@ -985,7 +985,7 @@ Encoding Type:  One-Hot
 ; Blue_Tank:my_Blue_Tank|blue_direction_reg[3]           ; Stuck at GND due to stuck port data_in            ;
 ; redbullet:my_red_bullet|red_bullet_direction_reg[3]    ; Stuck at GND due to stuck port data_in            ;
 ; bluebullet:my_blue_bullet|blue_bullet_direction_reg[3] ; Stuck at GND due to stuck port data_in            ;
-; Total Number of Removed Registers = 348                ;                                                   ;
+; Total Number of Removed Registers = 349                ;                                                   ;
 +--------------------------------------------------------+---------------------------------------------------+
 
 
@@ -1066,14 +1066,14 @@ Encoding Type:  One-Hot
 ; debounce_switches:db|debounce:db0|S~6        ; Lost Fanouts              ; debounce_switches:db|debounce:db0|S.ONE                ;
 ; debounce_switches:db|debounce:db11|count[0]  ; Lost Fanouts              ; debounce_switches:db|debounce:db11|S.START             ;
 ; debounce_switches:db|debounce:db10|count[0]  ; Lost Fanouts              ; debounce_switches:db|debounce:db10|S.START             ;
-; debounce_switches:db|debounce:db7|count[1]   ; Lost Fanouts              ; debounce_switches:db|debounce:db7|S.START              ;
-; debounce_switches:db|debounce:db6|count[0]   ; Lost Fanouts              ; debounce_switches:db|debounce:db6|S.START              ;
-; debounce_switches:db|debounce:db5|count[0]   ; Lost Fanouts              ; debounce_switches:db|debounce:db5|S.START              ;
-; debounce_switches:db|debounce:db4|count[1]   ; Lost Fanouts              ; debounce_switches:db|debounce:db4|S.START              ;
+; debounce_switches:db|debounce:db7|count[0]   ; Lost Fanouts              ; debounce_switches:db|debounce:db7|S.START              ;
+; debounce_switches:db|debounce:db6|count[1]   ; Lost Fanouts              ; debounce_switches:db|debounce:db6|S.START              ;
+; debounce_switches:db|debounce:db5|count[1]   ; Lost Fanouts              ; debounce_switches:db|debounce:db5|S.START              ;
+; debounce_switches:db|debounce:db4|count[0]   ; Lost Fanouts              ; debounce_switches:db|debounce:db4|S.START              ;
 ; debounce_switches:db|debounce:db3|count[1]   ; Lost Fanouts              ; debounce_switches:db|debounce:db3|S.START              ;
 ; debounce_switches:db|debounce:db2|count[0]   ; Lost Fanouts              ; debounce_switches:db|debounce:db2|S.START              ;
 ; debounce_switches:db|debounce:db1|count[0]   ; Lost Fanouts              ; debounce_switches:db|debounce:db1|S.START              ;
-; debounce_switches:db|debounce:db0|count[0]   ; Lost Fanouts              ; debounce_switches:db|debounce:db0|S.START              ;
+; debounce_switches:db|debounce:db0|count[1]   ; Lost Fanouts              ; debounce_switches:db|debounce:db0|S.START              ;
 ; Blue_Tank:my_Blue_Tank|blue_direction_reg[3] ; Stuck at GND              ; bluebullet:my_blue_bullet|blue_bullet_direction_reg[3] ;
 ;                                              ; due to stuck port data_in ;                                                        ;
 +----------------------------------------------+---------------------------+--------------------------------------------------------+
@@ -1084,12 +1084,12 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 468   ;
-; Number of registers using Synchronous Clear  ; 224   ;
+; Total registers                              ; 467   ;
+; Number of registers using Synchronous Clear  ; 230   ;
 ; Number of registers using Synchronous Load   ; 17    ;
-; Number of registers using Asynchronous Clear ; 443   ;
+; Number of registers using Asynchronous Clear ; 442   ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 235   ;
+; Number of registers using Clock Enable       ; 229   ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -1120,33 +1120,33 @@ Encoding Type:  One-Hot
 ; ps2:my_keyboard|SIPO:register|clk_filter[3]      ; 3       ;
 ; ps2:my_keyboard|SIPO:register|s[10]              ; 2       ;
 ; ps2:my_keyboard|SIPO:register|s[0]               ; 1       ;
-; Red_Tank:my_Red_Tank|red_direction_reg[2]        ; 67      ;
-; Red_Tank:my_Red_Tank|redY[5]                     ; 31      ;
+; Red_Tank:my_Red_Tank|red_direction_reg[2]        ; 66      ;
+; Red_Tank:my_Red_Tank|redY[5]                     ; 30      ;
 ; Red_Tank:my_Red_Tank|prev_RY[5]                  ; 4       ;
-; Red_Tank:my_Red_Tank|redY[4]                     ; 29      ;
-; Red_Tank:my_Red_Tank|redY[3]                     ; 30      ;
-; Red_Tank:my_Red_Tank|redY[2]                     ; 25      ;
+; Red_Tank:my_Red_Tank|redY[4]                     ; 34      ;
+; Red_Tank:my_Red_Tank|redY[3]                     ; 35      ;
+; Red_Tank:my_Red_Tank|redY[2]                     ; 28      ;
 ; Red_Tank:my_Red_Tank|prev_RY[4]                  ; 4       ;
 ; Red_Tank:my_Red_Tank|prev_RY[3]                  ; 5       ;
 ; Red_Tank:my_Red_Tank|prev_RY[2]                  ; 4       ;
-; Red_Tank:my_Red_Tank|redX[7]                     ; 31      ;
+; Red_Tank:my_Red_Tank|redX[7]                     ; 32      ;
 ; Red_Tank:my_Red_Tank|prev_RX[7]                  ; 6       ;
 ; Red_Tank:my_Red_Tank|redX[2]                     ; 25      ;
 ; Red_Tank:my_Red_Tank|prev_RX[2]                  ; 8       ;
-; Red_Tank:my_Red_Tank|redX[3]                     ; 29      ;
+; Red_Tank:my_Red_Tank|redX[3]                     ; 32      ;
 ; Red_Tank:my_Red_Tank|prev_RX[3]                  ; 8       ;
-; Blue_Tank:my_Blue_Tank|blueY[5]                  ; 29      ;
+; Blue_Tank:my_Blue_Tank|blueY[5]                  ; 30      ;
 ; Blue_Tank:my_Blue_Tank|prev_BY[5]                ; 4       ;
-; Blue_Tank:my_Blue_Tank|blueY[4]                  ; 28      ;
-; Blue_Tank:my_Blue_Tank|blueY[3]                  ; 29      ;
-; Blue_Tank:my_Blue_Tank|blueY[2]                  ; 25      ;
+; Blue_Tank:my_Blue_Tank|blueY[4]                  ; 32      ;
+; Blue_Tank:my_Blue_Tank|blueY[3]                  ; 33      ;
+; Blue_Tank:my_Blue_Tank|blueY[2]                  ; 27      ;
 ; Blue_Tank:my_Blue_Tank|prev_BY[4]                ; 4       ;
 ; Blue_Tank:my_Blue_Tank|prev_BY[3]                ; 5       ;
 ; Blue_Tank:my_Blue_Tank|prev_BY[2]                ; 4       ;
-; Blue_Tank:my_Blue_Tank|blueX[2]                  ; 24      ;
-; Blue_Tank:my_Blue_Tank|blueX[0]                  ; 23      ;
-; Blue_Tank:my_Blue_Tank|prev_BX[2]                ; 8       ;
-; Blue_Tank:my_Blue_Tank|prev_BX[0]                ; 8       ;
+; Blue_Tank:my_Blue_Tank|blueX[2]                  ; 27      ;
+; Blue_Tank:my_Blue_Tank|blueX[0]                  ; 24      ;
+; Blue_Tank:my_Blue_Tank|prev_BX[2]                ; 9       ;
+; Blue_Tank:my_Blue_Tank|prev_BX[0]                ; 9       ;
 ; bluebullet:my_blue_bullet|blue_bullet_collide    ; 3       ;
 ; redbullet:my_red_bullet|red_bullet_collide       ; 3       ;
 ; Total number of inverted registers = 50          ;         ;
@@ -1159,60 +1159,58 @@ Encoding Type:  One-Hot
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                                                               ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
 ; 3:1                ; 15 bits   ; 30 LEs        ; 0 LEs                ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|read_buf_mem_address[7]                                                                                                        ;
-; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |vga_driver_to_frame_buf|blue_score[2]                                                                                                                                                   ;
-; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |vga_driver_to_frame_buf|red_score[2]                                                                                                                                                    ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|count[0]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|count[4]                                                                                                                     ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |vga_driver_to_frame_buf|blue_score[0]                                                                                                                                                   ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |vga_driver_to_frame_buf|red_score[1]                                                                                                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db19|count[7]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db18|count[7]                                                                                                                     ;
 ; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db17|count[0]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|count[6]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|count[0]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|count[2]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|count[4]                                                                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|count[7]                                                                                                                     ;
-; 4:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |vga_driver_to_frame_buf|ps2:my_keyboard|SIPO:register|timeout_cnt[9]                                                                                                                    ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |vga_driver_to_frame_buf|ps2:my_keyboard|SIPO:register|count[0]                                                                                                                          ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|count[7]                                                                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|count[3]                                                                                                                     ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|count[1]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|count[0]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|count[6]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|count[7]                                                                                                                      ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db16|count[0]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db15|count[3]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db14|count[0]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db13|count[2]                                                                                                                     ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db12|count[6]                                                                                                                     ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |vga_driver_to_frame_buf|ps2:my_keyboard|SIPO:register|timeout_cnt[1]                                                                                                                    ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |vga_driver_to_frame_buf|ps2:my_keyboard|SIPO:register|count[3]                                                                                                                          ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db11|count[3]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db10|count[0]                                                                                                                     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db7|count[4]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db6|count[1]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db5|count[4]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db4|count[0]                                                                                                                      ;
 ; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db3|count[7]                                                                                                                      ;
 ; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db2|count[0]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|count[0]                                                                                                                      ;
-; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|count[5]                                                                                                                      ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|hit_red                                                                                                                               ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|hit_red                                                                                                                                 ;
-; 6:1                ; 13 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|prev_RX[6]                                                                                                                                 ;
-; 7:1                ; 14 bits   ; 56 LEs        ; 0 LEs                ; 56 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|prev_BX[7]                                                                                                                               ;
-; 27:1               ; 3 bits    ; 54 LEs        ; 12 LEs               ; 42 LEs                 ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bbx[0]                                                                                                                                ;
-; 27:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bbx[6]                                                                                                                                ;
-; 27:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|rbx[6]                                                                                                                                  ;
-; 28:1               ; 3 bits    ; 54 LEs        ; 12 LEs               ; 42 LEs                 ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bby[0]                                                                                                                                ;
-; 28:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bby[3]                                                                                                                                ;
-; 28:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|rby[7]                                                                                                                                  ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db1|count[2]                                                                                                                      ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |vga_driver_to_frame_buf|debounce_switches:db|debounce:db0|count[3]                                                                                                                      ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|hit_blue                                                                                                                              ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|hit_blue                                                                                                                                ;
+; 6:1                ; 13 bits   ; 52 LEs        ; 0 LEs                ; 52 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|prev_RX[1]                                                                                                                                 ;
+; 7:1                ; 14 bits   ; 56 LEs        ; 0 LEs                ; 56 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|prev_BX[6]                                                                                                                               ;
+; 27:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bbx[3]                                                                                                                                ;
+; 27:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|rbx[8]                                                                                                                                  ;
+; 28:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bby[6]                                                                                                                                ;
+; 28:1               ; 7 bits    ; 126 LEs       ; 35 LEs               ; 91 LEs                 ; Yes        ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|rby[9]                                                                                                                                  ;
 ; 21:1               ; 2 bits    ; 28 LEs        ; 4 LEs                ; 24 LEs                 ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_data[13]                                                                                                                           ;
 ; 21:1               ; 2 bits    ; 28 LEs        ; 8 LEs                ; 20 LEs                 ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_data[4]                                                                                                                            ;
 ; 21:1               ; 2 bits    ; 28 LEs        ; 8 LEs                ; 20 LEs                 ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_data[7]                                                                                                                            ;
 ; 21:1               ; 3 bits    ; 42 LEs        ; 12 LEs               ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_data[19]                                                                                                                           ;
-; 63:1               ; 3 bits    ; 126 LEs       ; 39 LEs               ; 87 LEs                 ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_address[0]                                                                                                                         ;
+; 63:1               ; 3 bits    ; 126 LEs       ; 39 LEs               ; 87 LEs                 ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_address[2]                                                                                                                         ;
 ; 44:1               ; 6 bits    ; 174 LEs       ; 24 LEs               ; 150 LEs                ; Yes        ; |vga_driver_to_frame_buf|drawX[4]                                                                                                                                                        ;
 ; 54:1               ; 2 bits    ; 72 LEs        ; 14 LEs               ; 58 LEs                 ; Yes        ; |vga_driver_to_frame_buf|drawX[1]                                                                                                                                                        ;
-; 73:1               ; 12 bits   ; 576 LEs       ; 192 LEs              ; 384 LEs                ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_address[11]                                                                                                                        ;
-; 50:1               ; 7 bits    ; 231 LEs       ; 28 LEs               ; 203 LEs                ; Yes        ; |vga_driver_to_frame_buf|drawY[3]                                                                                                                                                        ;
+; 73:1               ; 12 bits   ; 576 LEs       ; 192 LEs              ; 384 LEs                ; Yes        ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_address[12]                                                                                                                        ;
+; 50:1               ; 7 bits    ; 231 LEs       ; 28 LEs               ; 203 LEs                ; Yes        ; |vga_driver_to_frame_buf|drawY[9]                                                                                                                                                        ;
 ; 58:1               ; 2 bits    ; 76 LEs        ; 12 LEs               ; 64 LEs                 ; Yes        ; |vga_driver_to_frame_buf|drawY[2]                                                                                                                                                        ;
-; 6:1                ; 7 bits    ; 28 LEs        ; 7 LEs                ; 21 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|prev_RX[3]                                                                                                                                 ;
-; 19:1               ; 4 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|redY[5]                                                                                                                                    ;
-; 19:1               ; 3 bits    ; 36 LEs        ; 6 LEs                ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|redX[3]                                                                                                                                    ;
-; 7:1                ; 6 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|prev_BY[2]                                                                                                                               ;
-; 20:1               ; 4 bits    ; 52 LEs        ; 8 LEs                ; 44 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|blueY[4]                                                                                                                                 ;
+; 6:1                ; 7 bits    ; 28 LEs        ; 7 LEs                ; 21 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|prev_RX[2]                                                                                                                                 ;
+; 19:1               ; 4 bits    ; 48 LEs        ; 8 LEs                ; 40 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|redY[4]                                                                                                                                    ;
+; 19:1               ; 3 bits    ; 36 LEs        ; 6 LEs                ; 30 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|redX[7]                                                                                                                                    ;
+; 7:1                ; 6 bits    ; 24 LEs        ; 12 LEs               ; 12 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|prev_BX[0]                                                                                                                               ;
+; 20:1               ; 4 bits    ; 52 LEs        ; 8 LEs                ; 44 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|blueY[2]                                                                                                                                 ;
 ; 20:1               ; 2 bits    ; 26 LEs        ; 4 LEs                ; 22 LEs                 ; Yes        ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|blueX[2]                                                                                                                                 ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|frame_cnt                                                                                                                                                       ;
 ; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|flag_idx                                                                                                                                                        ;
-; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|mux_6hb:mux2|l2_w19_n0_mux_dataout ;
+; 4:1                ; 24 bits   ; 48 LEs        ; 48 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|vga_frame:the_vga_draw_frame|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|mux_6hb:mux2|l2_w22_n0_mux_dataout ;
 ; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|ycoor                                                                                                                                                           ;
 ; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|the_vga_draw_frame_write_mem_data                                                                                                                               ;
-; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|prev_rbx                                                                                                                                ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|prev_rby                                                                                                                                ;
 ; 3:1                ; 20 bits   ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|prev_bbx                                                                                                                              ;
 ; 17:1               ; 8 bits    ; 88 LEs        ; 16 LEs               ; 72 LEs                 ; No         ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|blueX                                                                                                                                    ;
 ; 17:1               ; 6 bits    ; 66 LEs        ; 12 LEs               ; 54 LEs                 ; No         ; |vga_driver_to_frame_buf|Blue_Tank:my_Blue_Tank|blueY                                                                                                                                    ;
@@ -1220,8 +1218,10 @@ Encoding Type:  One-Hot
 ; 17:1               ; 7 bits    ; 77 LEs        ; 14 LEs               ; 63 LEs                 ; No         ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|redX                                                                                                                                       ;
 ; 17:1               ; 6 bits    ; 66 LEs        ; 12 LEs               ; 54 LEs                 ; No         ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|redY                                                                                                                                       ;
 ; 6:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |vga_driver_to_frame_buf|Red_Tank:my_Red_Tank|red_direction_reg                                                                                                                          ;
-; 9:1                ; 24 bits   ; 144 LEs       ; 144 LEs              ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|VGA_B[4]                                                                                                                       ;
+; 9:1                ; 24 bits   ; 144 LEs       ; 144 LEs              ; 0 LEs                  ; No         ; |vga_driver_to_frame_buf|vga_frame_driver:my_frame_driver|VGA_G[0]                                                                                                                       ;
+; 8:1                ; 2 bits    ; 10 LEs        ; 6 LEs                ; 4 LEs                  ; No         ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bbx                                                                                                                                   ;
 ; 8:1                ; 2 bits    ; 10 LEs        ; 6 LEs                ; 4 LEs                  ; No         ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|rbx                                                                                                                                     ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |vga_driver_to_frame_buf|bluebullet:my_blue_bullet|bby                                                                                                                                   ;
 ; 9:1                ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |vga_driver_to_frame_buf|redbullet:my_red_bullet|rby                                                                                                                                     ;
 ; 14:1               ; 12 bits   ; 108 LEs       ; 96 LEs               ; 12 LEs                 ; No         ; |vga_driver_to_frame_buf|Add11                                                                                                                                                           ;
 ; 14:1               ; 7 bits    ; 63 LEs        ; 56 LEs               ; 7 LEs                  ; No         ; |vga_driver_to_frame_buf|Add11                                                                                                                                                           ;
@@ -1296,7 +1296,6 @@ Encoding Type:  One-Hot
 ; RB_DRAW              ; 00011101         ; Unsigned Binary                               ;
 ; RB_CLEANUP           ; 00011110         ; Unsigned Binary                               ;
 ; FLAG_DRAW            ; 00011111         ; Unsigned Binary                               ;
-; BULLET_FLY           ; 00100000         ; Unsigned Binary                               ;
 ; WAIT_MOVE            ; 00010101         ; Unsigned Binary                               ;
 ; WAIT_MOVE_1          ; 00010110         ; Unsigned Binary                               ;
 ; WAIT_MOVE_2          ; 00010111         ; Unsigned Binary                               ;
@@ -2213,34 +2212,34 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
-; arriav_ff             ; 468                         ;
-;     CLR               ; 126                         ;
-;     CLR SCLR          ; 95                          ;
+; arriav_ff             ; 467                         ;
+;     CLR               ; 125                         ;
+;     CLR SCLR          ; 101                         ;
 ;     CLR SLD           ; 2                           ;
 ;     ENA               ; 15                          ;
-;     ENA CLR           ; 76                          ;
+;     ENA CLR           ; 70                          ;
 ;     ENA CLR SCLR      ; 129                         ;
 ;     ENA CLR SLD       ; 15                          ;
 ;     plain             ; 10                          ;
 ; arriav_io_obuf        ; 2                           ;
-; arriav_lcell_comb     ; 3784                        ;
-;     arith             ; 1057                        ;
+; arriav_lcell_comb     ; 3953                        ;
+;     arith             ; 1089                        ;
 ;         0 data inputs ; 24                          ;
-;         1 data inputs ; 680                         ;
+;         1 data inputs ; 712                         ;
 ;         2 data inputs ; 347                         ;
 ;         3 data inputs ; 1                           ;
 ;         4 data inputs ; 4                           ;
 ;         5 data inputs ; 1                           ;
-;     extend            ; 62                          ;
-;         7 data inputs ; 62                          ;
-;     normal            ; 2257                        ;
+;     extend            ; 60                          ;
+;         7 data inputs ; 60                          ;
+;     normal            ; 2396                        ;
 ;         0 data inputs ; 2                           ;
 ;         1 data inputs ; 13                          ;
-;         2 data inputs ; 258                         ;
-;         3 data inputs ; 218                         ;
-;         4 data inputs ; 598                         ;
-;         5 data inputs ; 528                         ;
-;         6 data inputs ; 640                         ;
+;         2 data inputs ; 293                         ;
+;         3 data inputs ; 192                         ;
+;         4 data inputs ; 662                         ;
+;         5 data inputs ; 546                         ;
+;         6 data inputs ; 688                         ;
 ;     shared            ; 408                         ;
 ;         0 data inputs ; 12                          ;
 ;         1 data inputs ; 168                         ;
@@ -2250,8 +2249,8 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; boundary_port         ; 84                          ;
 ; stratixv_ram_block    ; 288                         ;
 ;                       ;                             ;
-; Max LUT depth         ; 9.00                        ;
-; Average LUT depth     ; 6.35                        ;
+; Max LUT depth         ; 9.40                        ;
+; Average LUT depth     ; 6.62                        ;
 +-----------------------+-----------------------------+
 
 
@@ -2260,7 +2259,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:12     ;
+; Top            ; 00:00:06     ;
 +----------------+--------------+
 
 
@@ -2269,69 +2268,69 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------+
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
-    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Processing started: Sun Nov 29 22:56:31 2026
+    Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+    Info: Processing started: Mon Nov 30 14:43:28 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
-Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file flagmap.v
-    Info (12023): Found entity 1: flagmap File: C:/tanksProject/flagmap.v Line: 1
+    Info (12023): Found entity 1: flagmap File: M:/tanksProject/tanksProject/flagmap.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file redbullet.v
-    Info (12023): Found entity 1: redbullet File: C:/tanksProject/redbullet.v Line: 1
+    Info (12023): Found entity 1: redbullet File: M:/tanksProject/tanksProject/redbullet.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file left_wall.v
-    Info (12023): Found entity 1: left_wall File: C:/tanksProject/left_wall.v Line: 1
+    Info (12023): Found entity 1: left_wall File: M:/tanksProject/tanksProject/left_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file red_tank.v
-    Info (12023): Found entity 1: Red_Tank File: C:/tanksProject/Red_Tank.v Line: 1
+    Info (12023): Found entity 1: Red_Tank File: M:/tanksProject/tanksProject/Red_Tank.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file blue_tank.v
-    Info (12023): Found entity 1: Blue_Tank File: C:/tanksProject/Blue_Tank.v Line: 1
+    Info (12023): Found entity 1: Blue_Tank File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file verificare.v
-    Info (12023): Found entity 1: verificare File: C:/tanksProject/verificare.v Line: 1
+    Info (12023): Found entity 1: verificare File: M:/tanksProject/tanksProject/verificare.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file sipo.v
-    Info (12023): Found entity 1: SIPO File: C:/tanksProject/SIPO.v Line: 1
+    Info (12023): Found entity 1: SIPO File: M:/tanksProject/tanksProject/SIPO.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file ps2.v
-    Info (12023): Found entity 1: ps2 File: C:/tanksProject/ps2.v Line: 1
+    Info (12023): Found entity 1: ps2 File: M:/tanksProject/tanksProject/ps2.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file latch_d_ck.v
-    Info (12023): Found entity 1: latch_D_ck File: C:/tanksProject/latch_D_ck.v Line: 1
+    Info (12023): Found entity 1: latch_D_ck File: M:/tanksProject/tanksProject/latch_D_ck.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file testcounting.v
-    Info (12023): Found entity 1: testCounting File: C:/tanksProject/testCounting.v Line: 1
+    Info (12023): Found entity 1: testCounting File: M:/tanksProject/tanksProject/testCounting.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame_driver.v
-    Info (12023): Found entity 1: vga_frame_driver File: C:/tanksProject/vga_frame_driver.v Line: 1
+    Info (12023): Found entity 1: vga_frame_driver File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame.v
-    Info (12023): Found entity 1: vga_frame File: C:/tanksProject/vga_frame.v Line: 40
+    Info (12023): Found entity 1: vga_frame File: M:/tanksProject/tanksProject/vga_frame.v Line: 40
 Info (12021): Found 2 design units, including 2 entities, in source file debounce.v
-    Info (12023): Found entity 1: debounce_switches File: C:/tanksProject/debounce.v Line: 1
-    Info (12023): Found entity 2: debounce File: C:/tanksProject/debounce.v Line: 29
+    Info (12023): Found entity 1: debounce_switches File: M:/tanksProject/tanksProject/debounce.v Line: 1
+    Info (12023): Found entity 2: debounce File: M:/tanksProject/tanksProject/debounce.v Line: 29
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver_to_frame_buf.v
-    Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 1
+    Info (12023): Found entity 1: vga_driver_to_frame_buf File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver.v
-    Info (12023): Found entity 1: vga_driver File: C:/tanksProject/vga_driver.v Line: 11
+    Info (12023): Found entity 1: vga_driver File: M:/tanksProject/tanksProject/vga_driver.v Line: 11
 Info (12021): Found 1 design units, including 1 entities, in source file subcount.v
-    Info (12023): Found entity 1: subcount File: C:/tanksProject/subcount.v Line: 1
+    Info (12023): Found entity 1: subcount File: M:/tanksProject/tanksProject/subcount.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file btankmap.v
-    Info (12023): Found entity 1: btankmap File: C:/tanksProject/btankmap.v Line: 1
-Warning (10090): Verilog HDL syntax warning at rtankmap.v(138): extra block comment delimiter characters /* within block comment File: C:/tanksProject/rtankmap.v Line: 138
+    Info (12023): Found entity 1: btankmap File: M:/tanksProject/tanksProject/btankmap.v Line: 1
+Warning (10090): Verilog HDL syntax warning at rtankmap.v(138): extra block comment delimiter characters /* within block comment File: M:/tanksProject/tanksProject/rtankmap.v Line: 138
 Info (12021): Found 1 design units, including 1 entities, in source file rtankmap.v
-    Info (12023): Found entity 1: rtankmap File: C:/tanksProject/rtankmap.v Line: 1
+    Info (12023): Found entity 1: rtankmap File: M:/tanksProject/tanksProject/rtankmap.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file right_wall.v
-    Info (12023): Found entity 1: right_wall File: C:/tanksProject/right_wall.v Line: 1
+    Info (12023): Found entity 1: right_wall File: M:/tanksProject/tanksProject/right_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file top_wall.v
-    Info (12023): Found entity 1: top_wall File: C:/tanksProject/top_wall.v Line: 1
+    Info (12023): Found entity 1: top_wall File: M:/tanksProject/tanksProject/top_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file bottom_wall.v
-    Info (12023): Found entity 1: bottom_wall File: C:/tanksProject/bottom_wall.v Line: 1
+    Info (12023): Found entity 1: bottom_wall File: M:/tanksProject/tanksProject/bottom_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file bluebullet.v
-    Info (12023): Found entity 1: bluebullet File: C:/tanksProject/bluebullet.v Line: 1
+    Info (12023): Found entity 1: bluebullet File: M:/tanksProject/tanksProject/bluebullet.v Line: 1
 Info (12127): Elaborating entity "vga_driver_to_frame_buf" for the top level hierarchy
-Info (10264): Verilog HDL Case Statement information at vga_driver_to_frame_buf.v(594): all case item expressions in this case statement are onehot File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 594
-Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 112
-Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: C:/tanksProject/debounce.v Line: 8
-Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: C:/tanksProject/debounce.v Line: 59
-Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: C:/tanksProject/debounce.v Line: 95
-Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 149
-Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: C:/tanksProject/vga_frame_driver.v Line: 157
-Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: C:/tanksProject/vga_frame_driver.v Line: 214
-Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: C:/tanksProject/vga_frame_driver.v Line: 51
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/tanksProject/vga_frame.v Line: 86
-Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/tanksProject/vga_frame.v Line: 86
-Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: C:/tanksProject/vga_frame.v Line: 86
+Info (10264): Verilog HDL Case Statement information at vga_driver_to_frame_buf.v(593): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 593
+Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 112
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: M:/tanksProject/tanksProject/debounce.v Line: 8
+Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/debounce.v Line: 59
+Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/debounce.v Line: 95
+Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 149
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 157
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 214
+Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 51
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
+Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
+Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
     Info (12134): Parameter "init_file" = "desert.mif"
@@ -2348,103 +2347,104 @@ Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_fr
     Info (12134): Parameter "width_a" = "24"
     Info (12134): Parameter "width_byteena_a" = "1"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_5ko1.tdf
-    Info (12023): Found entity 1: altsyncram_5ko1 File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 34
+    Info (12023): Found entity 1: altsyncram_5ko1 File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 34
 Info (12128): Elaborating entity "altsyncram_5ko1" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated" File: c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Critical Warning (127005): Memory depth (32768) in the design file differs from memory depth (19200) in the Memory Initialization File "M:/tanksProject/tanksProject/desert.mif" -- setting initial value for remaining addresses to 0 File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_8la.tdf
-    Info (12023): Found entity 1: decode_8la File: C:/tanksProject/db/decode_8la.tdf Line: 23
-Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_8la:decode3" File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 44
+    Info (12023): Found entity 1: decode_8la File: M:/tanksProject/tanksProject/db/decode_8la.tdf Line: 23
+Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_8la:decode3" File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 44
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_11a.tdf
-    Info (12023): Found entity 1: decode_11a File: C:/tanksProject/db/decode_11a.tdf Line: 23
-Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_11a:rden_decode" File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 45
+    Info (12023): Found entity 1: decode_11a File: M:/tanksProject/tanksProject/db/decode_11a.tdf Line: 23
+Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_11a:rden_decode" File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 45
 Info (12021): Found 1 design units, including 1 entities, in source file db/mux_6hb.tdf
-    Info (12023): Found entity 1: mux_6hb File: C:/tanksProject/db/mux_6hb.tdf Line: 23
-Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|mux_6hb:mux2" File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 46
-Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: C:/tanksProject/vga_frame_driver.v Line: 139
-Info (12128): Elaborating entity "Blue_Tank" for hierarchy "Blue_Tank:my_Blue_Tank" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 194
-Info (12128): Elaborating entity "left_wall" for hierarchy "Blue_Tank:my_Blue_Tank|left_wall:lw" File: C:/tanksProject/Blue_Tank.v Line: 23
-Info (12128): Elaborating entity "right_wall" for hierarchy "Blue_Tank:my_Blue_Tank|right_wall:rw" File: C:/tanksProject/Blue_Tank.v Line: 24
-Info (12128): Elaborating entity "top_wall" for hierarchy "Blue_Tank:my_Blue_Tank|top_wall:tw" File: C:/tanksProject/Blue_Tank.v Line: 25
-Info (12128): Elaborating entity "bottom_wall" for hierarchy "Blue_Tank:my_Blue_Tank|bottom_wall:bw" File: C:/tanksProject/Blue_Tank.v Line: 26
-Info (12128): Elaborating entity "Red_Tank" for hierarchy "Red_Tank:my_Red_Tank" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 207
-Info (12128): Elaborating entity "btankmap" for hierarchy "btankmap:bluesprite" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 219
-Info (12128): Elaborating entity "rtankmap" for hierarchy "rtankmap:redsprite" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 220
-Info (12128): Elaborating entity "flagmap" for hierarchy "flagmap:flagsprite" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 221
-Info (12128): Elaborating entity "bluebullet" for hierarchy "bluebullet:my_blue_bullet" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 236
-Info (12128): Elaborating entity "redbullet" for hierarchy "redbullet:my_red_bullet" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 251
-Info (12128): Elaborating entity "ps2" for hierarchy "ps2:my_keyboard" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 409
-Warning (10230): Verilog HDL assignment warning at ps2.v(36): truncated value with size 32 to match size of target (1) File: C:/tanksProject/ps2.v Line: 36
-Info (12128): Elaborating entity "latch_D_ck" for hierarchy "ps2:my_keyboard|latch_D_ck:lceas" File: C:/tanksProject/ps2.v Line: 21
-Info (12128): Elaborating entity "SIPO" for hierarchy "ps2:my_keyboard|SIPO:register" File: C:/tanksProject/ps2.v Line: 24
-Info (12128): Elaborating entity "verificare" for hierarchy "ps2:my_keyboard|verificare:ver" File: C:/tanksProject/ps2.v Line: 32
+    Info (12023): Found entity 1: mux_6hb File: M:/tanksProject/tanksProject/db/mux_6hb.tdf Line: 23
+Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|mux_6hb:mux2" File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 46
+Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 139
+Info (12128): Elaborating entity "Blue_Tank" for hierarchy "Blue_Tank:my_Blue_Tank" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 194
+Info (12128): Elaborating entity "left_wall" for hierarchy "Blue_Tank:my_Blue_Tank|left_wall:lw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 23
+Info (12128): Elaborating entity "right_wall" for hierarchy "Blue_Tank:my_Blue_Tank|right_wall:rw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 24
+Info (12128): Elaborating entity "top_wall" for hierarchy "Blue_Tank:my_Blue_Tank|top_wall:tw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 25
+Info (12128): Elaborating entity "bottom_wall" for hierarchy "Blue_Tank:my_Blue_Tank|bottom_wall:bw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 26
+Info (12128): Elaborating entity "Red_Tank" for hierarchy "Red_Tank:my_Red_Tank" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 207
+Info (12128): Elaborating entity "btankmap" for hierarchy "btankmap:bluesprite" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 219
+Info (12128): Elaborating entity "rtankmap" for hierarchy "rtankmap:redsprite" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 220
+Info (12128): Elaborating entity "flagmap" for hierarchy "flagmap:flagsprite" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 221
+Info (12128): Elaborating entity "bluebullet" for hierarchy "bluebullet:my_blue_bullet" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 236
+Info (12128): Elaborating entity "redbullet" for hierarchy "redbullet:my_red_bullet" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 251
+Info (12128): Elaborating entity "ps2" for hierarchy "ps2:my_keyboard" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 411
+Warning (10230): Verilog HDL assignment warning at ps2.v(36): truncated value with size 32 to match size of target (1) File: M:/tanksProject/tanksProject/ps2.v Line: 36
+Info (12128): Elaborating entity "latch_D_ck" for hierarchy "ps2:my_keyboard|latch_D_ck:lceas" File: M:/tanksProject/tanksProject/ps2.v Line: 21
+Info (12128): Elaborating entity "SIPO" for hierarchy "ps2:my_keyboard|SIPO:register" File: M:/tanksProject/tanksProject/ps2.v Line: 24
+Info (12128): Elaborating entity "verificare" for hierarchy "ps2:my_keyboard|verificare:ver" File: M:/tanksProject/tanksProject/ps2.v Line: 32
 Warning (12241): 5 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13039): The following bidirectional pins have no drivers
-    Warning (13040): bidirectional pin "PS2_CLK" has no driver File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 58
-    Warning (13040): bidirectional pin "PS2_DAT" has no driver File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 60
+    Warning (13040): bidirectional pin "PS2_CLK" has no driver File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 58
+    Warning (13040): bidirectional pin "PS2_DAT" has no driver File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 60
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "HEX0[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX1[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX2[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX3[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 80
+    Warning (13410): Pin "HEX0[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX1[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX2[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX3[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 80
 Info (286030): Timing-Driven Synthesis is running
-Info (17049): 329 registers lost all their fanouts during netlist optimizations.
-Info (144001): Generated suppressed messages file C:/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg
+Info (17049): 330 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file M:/tanksProject/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
 Warning (21074): Design contains 13 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "KEY[0]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "KEY[2]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "SW[9]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-Info (21057): Implemented 4233 device resources after synthesis - the final resource count might be different
+    Warning (15610): No output dependent on input pin "KEY[0]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "KEY[1]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "KEY[2]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "KEY[3]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "SW[9]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[8]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[7]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[6]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[5]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[4]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[3]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[2]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[1]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+Info (21057): Implemented 4402 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 67 output pins
     Info (21060): Implemented 2 bidirectional pins
-    Info (21061): Implemented 3861 logic cells
+    Info (21061): Implemented 4030 logic cells
     Info (21064): Implemented 288 RAM segments
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 50 warnings
-    Info: Peak virtual memory: 4918 megabytes
-    Info: Processing ended: Sun Nov 29 22:56:54 2026
-    Info: Elapsed time: 00:00:23
-    Info: Total CPU time (on all processors): 00:00:34
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 51 warnings
+    Info: Peak virtual memory: 4943 megabytes
+    Info: Processing ended: Mon Nov 30 14:43:44 2026
+    Info: Elapsed time: 00:00:16
+    Info: Total CPU time (on all processors): 00:00:19
 
 
 +------------------------------------------+
 ; Analysis & Synthesis Suppressed Messages ;
 +------------------------------------------+
-The suppressed messages can be found in C:/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg.
+The suppressed messages can be found in M:/tanksProject/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg.
 
 

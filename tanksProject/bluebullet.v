@@ -260,10 +260,10 @@ begin
 			begin
 			if(bb_draw == 1'b1) begin
 				if( // Wall collisions (1x1 bullet vs. 2-pixel orange border)
-					(((bbx - left_wall_x) > 10'd2)    || (blue_bullet_direction_reg != 4'd4 && blue_bullet_direction_reg != 4'd3 && blue_bullet_direction_reg != 4'd5)) &&
-					(((bbx + 10'd1) < right_wall_x)   || (blue_bullet_direction_reg != 4'd0 && blue_bullet_direction_reg != 4'd7 && blue_bullet_direction_reg != 4'd1)) &&
-					(((bby - top_wall_y) > 10'd2)     || (blue_bullet_direction_reg != 4'd6 && blue_bullet_direction_reg != 4'd7 && blue_bullet_direction_reg != 4'd5)) &&
-					(((bby + 10'd1) < bottom_wall_y)  || (blue_bullet_direction_reg != 4'd2 && blue_bullet_direction_reg != 4'd1 && blue_bullet_direction_reg != 4'd3)) &&
+					(((bbx - left_wall_x) > 10'd5)    || (blue_bullet_direction_reg != 4'd4 && blue_bullet_direction_reg != 4'd3 && blue_bullet_direction_reg != 4'd5)) &&
+					(((bbx + 10'd4) < right_wall_x)   || (blue_bullet_direction_reg != 4'd0 && blue_bullet_direction_reg != 4'd7 && blue_bullet_direction_reg != 4'd1)) &&
+					(((bby - top_wall_y) > 10'd5)     || (blue_bullet_direction_reg != 4'd6 && blue_bullet_direction_reg != 4'd7 && blue_bullet_direction_reg != 4'd5)) &&
+					(((bby + 10'd4) < bottom_wall_y)  || (blue_bullet_direction_reg != 4'd2 && blue_bullet_direction_reg != 4'd1 && blue_bullet_direction_reg != 4'd3)) &&
 					// Red tank collisions (1x1 bullet vs. 9x9 red tank)
 					!((blue_bullet_direction_reg == 4'd2) && ((bby + 10'd1) >= redY) && ((bby + 10'd1) < (redY + 10'd9)) && (bbx >= redX) && (bbx < (redX + 10'd9))) &&
 					!((blue_bullet_direction_reg == 4'd6) && ((bby - 10'd1) >= redY) && ((bby - 10'd1) < (redY + 10'd9)) && (bbx >= redX) && (bbx < (redX + 10'd9))) &&
@@ -290,53 +290,53 @@ begin
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;							
-						bby <= bby + 10'd1;
+						bby <= bby + 10'd4;
 					end
 					4'd6: //up
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;
-						bby <= bby - 10'd1;
+						bby <= bby - 10'd4;
 					end
 					4'd4: //left
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;
-						bbx <= bbx - 10'd1;
+						bbx <= bbx - 10'd4;
 					end
 					4'd0: //right
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;
-						bbx <= bbx + 10'd1;
+						bbx <= bbx + 10'd4;
 					end
 					4'd7: //northeast
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;
-						bbx <= bbx + 10'd1;
-						bby <= bby - 10'd1;
+						bbx <= bbx + 10'd4;
+						bby <= bby - 10'd4;
 					end
 					4'd1: //southeast
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;
-						bbx <= bbx + 10'd1;
-						bby <= bby + 10'd1;
+						bbx <= bbx + 10'd4;
+						bby <= bby + 10'd4;
 					end
 					4'd3: //southwest
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;
-						bbx <= bbx - 10'd1;
-						bby <= bby + 10'd1;
+						bbx <= bbx - 10'd4;
+						bby <= bby + 10'd4;
 					end
 					4'd5: //northwest
 					begin
 						prev_bbx <= bbx;
 						prev_bby <= bby;
-						bbx <= bbx - 10'd1;
-						bby <= bby - 10'd1;
+						bbx <= bbx - 10'd4;
+						bby <= bby - 10'd4;
 					end
 				endcase
 				end

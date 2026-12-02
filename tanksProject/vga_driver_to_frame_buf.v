@@ -190,7 +190,7 @@ wire [3:0] blue_dir_wire;
 wire [3:0] blue_direction;
 wire bdraw;
 wire b_erase;
-Blue_Tank my_Blue_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_blue), .game_reset(game_reset), .blue_dir_wire(blue_dir_wire), .redX(redX), .redY(redY), .hit_reset(hit_reset), .blueX(blueX), .blueY(blueY), 
+Blue_Tank my_Blue_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_blue), .game_reset(game_reset), .blue_dir_wire(blue_dir_wire), .redX(redX), .redY(redY), .blueX(blueX), .blueY(blueY), 
 .prev_BX(prev_BX), .prev_BY(prev_BY), .blue_direction(blue_direction), .erase(b_erase));
 
 
@@ -203,17 +203,15 @@ wire [3:0] red_dir_wire;
 wire [3:0] red_direction;
 wire rdraw;
 wire r_erase;
-Red_Tank my_Red_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_red), .game_reset(game_reset), .red_dir_wire(red_dir_wire), .blueX(blueX), .blueY(blueY), .hit_reset(hit_reset), .redX(redX), .redY(redY), 
+Red_Tank my_Red_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_red), .game_reset(game_reset), .red_dir_wire(red_dir_wire), .blueX(blueX), .blueY(blueY), .redX(redX), .redY(redY), 
 .prev_RX(prev_RX), .prev_RY(prev_RY), .red_direction(red_direction),  .erase(r_erase));
 
 
 
-// agnostic regs
+// tank agnostic
 reg [9:0] drawX;
 reg [9:0] drawY;
-reg [2:0] tank_frame_cnt;
-reg [2:0] bullet_frame_cnt;
-reg [2:0] bullet_step_active;
+//reg [3:0] key;
 
 
 //sprite instantiations
@@ -259,32 +257,23 @@ reg [2:0] flag_idx;
 reg make_flags;
 reg [9:0] flag_x;
 reg [23:0] flag_color;
-reg hit_reset;
 
 always @(posedge clk or negedge rst) begin
 	if(rst == 1'b0) begin
 		blue_score <= 3'd0;
 		red_score  <= 3'd0;
 		game_reset <= 1'b0;
-		hit_reset <= 1'b0;
 	end
 	else if(S == INIT) begin
 		blue_score <= 3'd0;
 		red_score  <= 3'd0;
 		game_reset <= 1'b0;
-		hit_reset <= 1'b0;
 	end
 	else begin
-		if((bb_hit_red || rb_hit_red) && (blue_score < 3'd4)) begin
+		if((bb_hit_red || rb_hit_red) && (blue_score < 3'd4))
 			blue_score <= blue_score + 3'd1;
-			hit_reset <= 1'b1;
-		end
-		if((bb_hit_blue || rb_hit_blue) && (red_score < 3'd4)) begin
+		if((bb_hit_blue || rb_hit_blue) && (red_score < 3'd4))
 			red_score <= red_score + 3'd1;
-			hit_reset <= 1'b1;
-		end
-		if(S == SOFT_RST && xcoor == 10'd157 && ycoor == 10'd117)
-			hit_reset <= 1'b0;
 		if(blue_score > 3'd3 || red_score > 3'd3)
 			game_reset <= 1'b1;
 	end
@@ -355,10 +344,6 @@ parameter DIAGH = 10'd08; // horizontal width of diagonal sprite
 parameter FLAGV = 10'd07; // vertical height of flag sprite
 parameter FLAGH = 10'd06; // horizontal width of flag sprite
 parameter FLAG_Y = 10'd02; // y-offset of flags in top HUD strip
-parameter TANK_FRAME_DIV = 3'd2; // divides tank frames by 4 (15 Hz).
-parameter BULLET_FRAME_DIV = 3'd0; // divides bullet frames by 3 (30 Hz).
-
-
 /* ACTUAL VGA RESOLUTION */
 parameter VGA_WIDTH = 16'd640; 
 parameter VGA_HEIGHT = 16'd480;
@@ -369,7 +354,7 @@ parameter VIRTUAL_PIXEL_HEIGHT = VGA_HEIGHT/PIXEL_VIRTUAL_SIZE; // 120
 
 parameter
 	INIT = 8'd8,
-	HARD_RST = 8'd18,
+	RESET = 8'd18,
 	BLUE_KEY_SEL = 8'd9,
 	RED_KEY_SEL = 8'd10,
 	MOVE = 8'd11,
@@ -382,7 +367,6 @@ parameter
 	RB_DRAW = 8'd29,
 	RB_CLEANUP = 8'd30,
 	FLAG_DRAW = 8'd31,
-	SOFT_RST = 8'd32,
 	WAIT_MOVE = 8'd21,
 	WAIT_MOVE_1 = 8'd22,
 	WAIT_MOVE_2 = 8'd23,
@@ -439,7 +423,7 @@ always @(posedge clk or negedge rst) begin
 		ignore_next <= 1'b0;
 	end
 	else begin
-		if(S == WAIT_MOVE_4 && bullet_step_active) begin
+		if(S == WAIT_MOVE_4) begin
 			blue_bullet_pending <= 1'b0;
 			red_bullet_pending <= 1'b0;
 		end
@@ -502,20 +486,20 @@ end
 // =========================== MAIN FSM =======================================
 always @ (posedge clk or negedge rst)
 	if(rst == 1'b0)
-		S <= HARD_RST;
+		S <= RESET;
 	else
 		S <= NS;
 
 always @ (*)
 begin
 	case (S)
-		INIT: NS = HARD_RST;
-		HARD_RST:
+		INIT: NS = RESET;
+		RESET:
 		begin
 			if(idx_location == 15'd19199)
-				NS = PATIENCE;
+				NS = WAIT_MOVE;
 			else
-				NS = HARD_RST;
+				NS = RESET;
 		end
 		BLUE_DRAW: begin 
 				if(make_blue_box == 1'b1)
@@ -553,15 +537,9 @@ begin
 					end
 		BB_CLEANUP: NS = RB_CLEANUP;
 		RB_CLEANUP: NS = BLUE_DRAW;
-		SOFT_RST: begin
-			if(xcoor == 10'd157 && ycoor == 10'd117)
-				NS = PATIENCE;
-			else
-				NS = SOFT_RST;
-		end
 		WAIT_MOVE: begin
 			if (frame_done == 1'b1) begin
-				if (tank_frame_cnt == TANK_FRAME_DIV || bullet_frame_cnt == BULLET_FRAME_DIV) // move every 3 frames (adjust higher to slow down)
+				if (frame_cnt == 3'd2) // move every 3 frames (adjust higher to slow down)
 					NS = WAIT_MOVE_1;
 				else
 					NS = PATIENCE;
@@ -575,12 +553,10 @@ begin
 		WAIT_MOVE_4: NS = BB_CLEANUP;
 		PATIENCE: 
 		begin
-			if(frame_done == 1'b0)
+			if(frame_done == 1'b0 & frame_cnt != 3'd2)
 				NS = WAIT_MOVE;
-			else if(frame_done == 1'b1 && game_reset == 1'b1) // resets the game when the score reaches 4.
+			else if(frame_done == 1'b1 & game_reset == 1'b1) // resets the game when the score reaches 4.
 				NS = INIT;
-			else if(frame_done == 1'b1 && hit_reset == 1'b1)
-				NS = SOFT_RST;
 			else
 				NS = PATIENCE;
 		end
@@ -607,8 +583,7 @@ begin
 		step_en_in_main_red <= 1'b0;
 		bullet_en_in_main_blue <= 1'b0;
 		bullet_en_in_main_red <= 1'b0;
-		tank_frame_cnt <= 3'd0;
-		bullet_frame_cnt <= 3'd0;
+		frame_cnt <= 3'd0;
 		the_vga_draw_frame_write_mem_address <= 15'd0;
 		the_vga_draw_frame_write_mem_data <= 24'd0;
 		the_vga_draw_frame_write_a_pixel <= 1'b0;
@@ -633,33 +608,11 @@ begin
 				step_en_in_main_red <= 1'b0;
 				bullet_en_in_main_blue <= 1'b0;
 				bullet_en_in_main_red <= 1'b0;
-				tank_frame_cnt <= 3'd0;
-				bullet_frame_cnt <= 3'd0;
 				the_vga_draw_frame_write_mem_address <= 15'd0;
 				the_vga_draw_frame_write_mem_data <= 24'd0;
 				the_vga_draw_frame_write_a_pixel <= 1'b0;
 			end
-			SOFT_RST:
-			begin
-				the_vga_draw_frame_write_a_pixel <= 1'b1;
-				idx_location <= ((15'd120 * xcoor) + ycoor);
-				the_vga_draw_frame_write_mem_address <= ((15'd120 * xcoor) + ycoor);
-				the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
-					
-				//increment strictly inside orange border (x: 2..157, y: 13..117)
-				if(xcoor != 10'd157 && ycoor == 10'd117)
-				begin
-					xcoor <= xcoor + 1'b1;
-					ycoor <= 10'd13;
-				end
-				else if(xcoor == 10'd157 && ycoor == 10'd117) begin
-					xcoor <= xcoor;
-					ycoor <= ycoor;
-				end
-				else	
-					ycoor <= ycoor + 1'b1;
-			end
-			HARD_RST:
+			RESET:
 			begin
 				the_vga_draw_frame_write_a_pixel <= 1'b1;
 				idx_location <= ((15'd120 * xcoor) + ycoor);
@@ -1483,7 +1436,7 @@ begin
 									flag_idx <= flag_idx + 3'd1;
 								else begin
 									make_flags <= 1'b1;
-									
+									blueX <= 10'd5
 									flag_idx <= 3'd0;
 								end
 							end
@@ -1571,29 +1524,11 @@ begin
 					make_flags <= 1'b0;
 					flag_idx <= 3'd0;
 					the_vga_draw_frame_write_a_pixel <= 1'b0;
-					
-					if(tank_frame_cnt == TANK_FRAME_DIV) // enable step_en if tank frame is ready to go
-					begin
-						step_en_in_main_blue <= 1'b1;
-						step_en_in_main_red <= 1'b1;
-					end
-					else
-					begin
-						step_en_in_main_blue <= 1'b0;
-						step_en_in_main_red <= 1'b0;
-					end
-					if(bullet_frame_cnt == BULLET_FRAME_DIV) // enable bullet_en if bullet frame is ready to go
-					begin
-						bullet_en_in_main_blue <= 1'b1;
-						bullet_en_in_main_red <= 1'b1;
-						bullet_step_active <= 1'b1;
-					end
-					else
-					begin
-						bullet_en_in_main_blue <= 1'b0;
-						bullet_en_in_main_red <= 1'b0;
-						bullet_step_active <= 1'b0;
-					end
+					step_en_in_main_blue <= 1'b1;
+					step_en_in_main_red <= 1'b1;
+					bullet_en_in_main_blue <= 1'b1;
+					bullet_en_in_main_red <= 1'b1;
+					frame_cnt <= 3'b0;
 				end
 				WAIT_MOVE_2:
 				begin
@@ -1604,13 +1539,8 @@ begin
 				end
 				PATIENCE: begin
 					the_vga_draw_frame_write_a_pixel <= 1'b0;
-					xcoor <= 10'd2;
-					ycoor <= 10'd13;
 					if (frame_done == 1'b0)
-					begin
-						tank_frame_cnt <= (tank_frame_cnt == TANK_FRAME_DIV) ? 3'd0 : tank_frame_cnt + 3'd1;
-						bullet_frame_cnt <= (bullet_frame_cnt == BULLET_FRAME_DIV) ? 3'd0 : bullet_frame_cnt + 3'd1;
-					end
+						frame_cnt <= (frame_cnt == 3'd2) ? 3'd0 : frame_cnt + 3'd1;
 				end
 		endcase
 	end
