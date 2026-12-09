@@ -1,52 +1,10 @@
 module vga_driver_to_frame_buf	(
-    	//////////// ADC //////////
-	//output		          		ADC_CONVST,
-	//output		          		ADC_DIN,
-	//input 		          		ADC_DOUT,
-	//output		          		ADC_SCLK,
-
-	//////////// Audio //////////
-	//input 		          		AUD_ADCDAT,
-	//inout 		          		AUD_ADCLRCK,
-	//inout 		          		AUD_BCLK,
-	//output		          		AUD_DACDAT,
-	//inout 		          		AUD_DACLRCK,
-	//output		          		AUD_XCK,
-
-	//////////// CLOCK //////////
-	//input 		          		CLOCK2_50,
-	//input 		          		CLOCK3_50,
-	//input 		          		CLOCK4_50,
-	input 		          		CLOCK_50,
-
-	//////////// SDRAM //////////
-	//output		    [12:0]		DRAM_ADDR,
-	//output		     [1:0]		DRAM_BA,
-	//output		          		DRAM_CAS_N,
-	//output		          		DRAM_CKE,
-	//output		          		DRAM_CLK,
-	//output		          		DRAM_CS_N,
-	//inout 		    [15:0]		DRAM_DQ,
-	//output		          		DRAM_LDQM,
-	//output		          		DRAM_RAS_N,
-	//output		          		DRAM_UDQM,
-	//output		          		DRAM_WE_N,
-
-	//////////// I2C for Audio and Video-In //////////
-	//output		          		FPGA_I2C_SCLK,
-	//inout 		          		FPGA_I2C_SDAT,
 
 	//////////// SEG7 //////////
 	output		     [6:0]		HEX0,
 	output		     [6:0]		HEX1,
 	output		     [6:0]		HEX2,
 	output		     [6:0]		HEX3,
-	//output		     [6:0]		HEX4,
-	//output		     [6:0]		HEX5,
-
-	//////////// IR //////////
-	//input 		          		IRDA_RXD,
-	//output		          		IRDA_TXD,
 
 	//////////// KEY //////////
 	input 		     [3:0]		KEY,
@@ -56,19 +14,10 @@ module vga_driver_to_frame_buf	(
 
 	//////////// PS2 //////////
 	inout 		          		PS2_CLK,
-	//inout 		          		PS2_CLK2,
 	inout 		          		PS2_DAT,
-	//inout 		          		PS2_DAT2,
 
 	//////////// SW //////////
 	input 		     [9:0]		SW,
-
-	//////////// Video-In //////////
-	//input 		          		TD_CLK27,
-	//input 		     [7:0]		TD_DATA,
-	//input 		          		TD_HS,
-	//output		          		TD_RESET_N,
-	//input 		          		TD_VS,
 
 	//////////// VGA //////////
 	output		          		VGA_BLANK_N,
@@ -79,13 +28,6 @@ module vga_driver_to_frame_buf	(
 	output		     [7:0]		VGA_R,
 	output		          		VGA_SYNC_N,
 	output		          		VGA_VS
-
-	//////////// GPIO_0, GPIO_0 connect to GPIO Default //////////
-	//inout 		    [35:0]		GPIO_0,
-
-	//////////// GPIO_1, GPIO_1 connect to GPIO Default //////////
-	//inout 		    [35:0]		GPIO_1
-
 );
 
 // Turn off all displays.
@@ -147,18 +89,16 @@ vga_frame_driver my_frame_driver(
 	.the_vga_draw_frame_write_mem_data(the_vga_draw_frame_write_mem_data),
 	.the_vga_draw_frame_write_a_pixel(the_vga_draw_frame_write_a_pixel)
 );
-/* idx_location stores all the locations in the */
-reg [14:0] idx_location;
 
-reg [15:0] i;
+
+/* idx_location stores the memory address */
+reg [14:0] idx_location;
 reg [9:0] xcoor;
 reg [9:0] ycoor;
 reg make_blue_box;
 reg make_red_box;
 reg blue_stop;
 reg red_stop;
-//reg make_blue_bullet_box;
-//reg blue_bullet_stop;
 
 //blue step enable
 reg step_en_in_main_blue;
@@ -179,8 +119,6 @@ reg [7:0]NS;
 reg game_reset;
 
 
-
-
 // Blue Box Personalities
 wire [9:0] blueX;
 wire [9:0] blueY;
@@ -190,6 +128,8 @@ wire [3:0] blue_dir_wire;
 wire [3:0] blue_direction;
 wire bdraw;
 wire b_erase;
+
+// blue tank module instantiation
 Blue_Tank my_Blue_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_blue), .game_reset(game_reset), .blue_dir_wire(blue_dir_wire), .redX(redX), .redY(redY), .hit_reset(hit_reset), .blueX(blueX), .blueY(blueY), 
 .prev_BX(prev_BX), .prev_BY(prev_BY), .blue_direction(blue_direction), .erase(b_erase));
 
@@ -203,12 +143,14 @@ wire [3:0] red_dir_wire;
 wire [3:0] red_direction;
 wire rdraw;
 wire r_erase;
+
+// red tank module instantiation
 Red_Tank my_Red_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_red), .game_reset(game_reset), .red_dir_wire(red_dir_wire), .blueX(blueX), .blueY(blueY), .hit_reset(hit_reset), .redX(redX), .redY(redY), 
 .prev_RX(prev_RX), .prev_RY(prev_RY), .red_direction(red_direction),  .erase(r_erase));
 
 
 
-// agnostic regs
+// agnostic regs (used for any type of game object)
 reg [9:0] drawX;
 reg [9:0] drawY;
 reg [2:0] tank_frame_cnt;
@@ -217,7 +159,7 @@ reg [2:0] bullet_step_active;
 reg tank_step_active;
 
 
-//sprite instantiations
+//sprite instantiations (blue and red tank and flags)
 wire fdraw;
 btankmap bluesprite(drawX, drawY, blue_direction, bdraw);
 rtankmap redsprite(drawX, drawY, red_direction, rdraw);
@@ -234,6 +176,8 @@ wire bb_erase;
 wire blue_bullet_wire;
 wire bb_hit_red;
 wire bb_hit_blue;
+
+// blue bullet module instantiation
 bluebullet my_blue_bullet(.clk(clk), .rst(rst), .game_reset(game_reset), .blueX(blueX), .blueY(blueY), .blue_bullet_wire(blue_bullet_wire), 
 .bullet_en_in_main_blue(bullet_en_in_main_blue), .blue_direction(blue_direction), .prev_bbx(prev_bbx), .prev_bby(prev_bby), 
 .bbx(bbx), .bby(bby), .erase(bb_erase), .blue_bullet_direction(blue_bullet_direction), .redX(redX), .redY(redY), .rbx(rbx), .rby(rby), .rb_draw(rb_draw), .bb_draw(bb_draw), .hit_red(bb_hit_red), .hit_blue(bb_hit_blue));
@@ -249,6 +193,8 @@ wire rb_erase;
 wire red_bullet_wire;
 wire rb_hit_red;
 wire rb_hit_blue;
+
+// red bullet module instantiation
 redbullet my_red_bullet(.clk(clk), .rst(rst), .game_reset(game_reset), .redX(redX), .redY(redY), .red_bullet_wire(red_bullet_wire), 
 .bullet_en_in_main_red(bullet_en_in_main_red), .red_direction(red_direction), .prev_rbx(prev_rbx), .prev_rby(prev_rby), 
 .rbx(rbx), .rby(rby), .erase(rb_erase), .red_bullet_direction(red_bullet_direction), .blueX(blueX), .blueY(blueY), .bbx(bbx), .bby(bby), .bb_draw(bb_draw), .rb_draw(rb_draw), .hit_red(rb_hit_red), .hit_blue(rb_hit_blue));
@@ -262,9 +208,11 @@ reg [9:0] flag_x;
 reg [23:0] flag_color;
 reg hit_reset;
 
+
+//flag logic
 always @(posedge clk or negedge rst) begin
 	if(rst == 1'b0) begin
-		blue_score <= 3'd0;
+		blue_score <= 3'd0;                          
 		red_score  <= 3'd0;
 		game_reset <= 1'b0;
 		hit_reset <= 1'b0;
@@ -291,6 +239,8 @@ always @(posedge clk or negedge rst) begin
 	end
 end
 
+//what color the flag will be
+//flag is colored tan if not the player hasn't scored yet
 always @(*) begin
 	case(flag_idx)
 		3'd0: begin flag_x = 10'd5;   flag_color = (fdraw && (blue_score >= 3'd1)) ? 24'h4A4AF7 : 24'hF7D88F; end
@@ -305,7 +255,7 @@ end
 
 
 
-// generates tanks! title
+// generates tanks! title (hardcoded)
 wire title_pixel =
 	// t
 	((ycoor == 10'd1) && (xcoor >= 10'd61) && (xcoor <= 10'd67)) ||
@@ -333,11 +283,13 @@ wire title_pixel =
 	// !
 	((xcoor == 10'd99) && (((ycoor >= 10'd1) && (ycoor <= 10'd7)) || (ycoor == 10'd9)));
 
+// barrier module instantiation
 wire barrier_pixel;
 wire barrier_outline;
 barriers game_barriers(.x(xcoor), .y(ycoor), .box_size(10'd0), .is_barrier(barrier_pixel), .is_outline(barrier_outline));
 
-		
+
+// FSM for vga driver
 parameter 
 	START 			= 8'd0,
 	// W2M is write to memory
@@ -351,6 +303,8 @@ parameter
 	RFM_DRAWING 	= 8'd7,
 	ERROR 			= 8'hFF;
 
+	
+// parameters for constants
 parameter MEMORY_SIZE = 16'd19200; // 160*120 // Number of memory spots ... highly reduced since memory is slow
 parameter PIXEL_VIRTUAL_SIZE = 16'd4; // Pixels per spot - therefore 4x4 pixels are drawn per memory location
 parameter BOXV	= 10'd07; // vertical max length of box
@@ -360,8 +314,8 @@ parameter DIAGH = 10'd08; // horizontal width of diagonal sprite
 parameter FLAGV = 10'd07; // vertical height of flag sprite
 parameter FLAGH = 10'd06; // horizontal width of flag sprite
 parameter FLAG_Y = 10'd02; // y-offset of flags in top HUD strip
-parameter TANK_FRAME_DIV = 3'd2; // divides tank frames by 4 (15 Hz).
-parameter BULLET_FRAME_DIV = 3'd0; // divides bullet frames by 3 (30 Hz).
+parameter TANK_FRAME_DIV = 3'd2; 
+parameter BULLET_FRAME_DIV = 3'd0;
 
 
 /* ACTUAL VGA RESOLUTION */
@@ -375,8 +329,6 @@ parameter VIRTUAL_PIXEL_HEIGHT = VGA_HEIGHT/PIXEL_VIRTUAL_SIZE; // 120
 parameter
 	INIT = 8'd8,
 	HARD_RST = 8'd18,
-	BLUE_KEY_SEL = 8'd9,
-	RED_KEY_SEL = 8'd10,
 	MOVE = 8'd11,
 	BLUE_DRAW = 8'd12,
 	RED_DRAW = 8'd13,
@@ -419,14 +371,13 @@ reg red_turn_ccw_pending;
 assign red_dir_wire = {red_dir_reg[3] | red_turn_cw_pending, red_dir_reg[2] | red_turn_ccw_pending, red_dir_reg[1:0]};
 
 
+// ps2 keyboard
 wire [7:0] scan_code;
 wire scan_ready;
 
 reg key_handled;
 reg ignore_next;
 
-
-reg [2:0] frame_cnt;
 
 assign LEDR[7:0] = scan_code;
 assign LEDR[8]   = ignore_next;
@@ -592,7 +543,7 @@ begin
 		end
 		WAIT_MOVE: begin
 			if (frame_done == 1'b1) begin
-				if (tank_frame_cnt == TANK_FRAME_DIV || bullet_frame_cnt == BULLET_FRAME_DIV) // move every 3 frames (adjust higher to slow down)
+				if (tank_frame_cnt == TANK_FRAME_DIV || bullet_frame_cnt == BULLET_FRAME_DIV) // tank moves every 3 frames (adjust higher to slow down)
 					NS = WAIT_MOVE_1;
 				else
 					NS = PATIENCE;
@@ -1426,22 +1377,6 @@ begin
 					end
 					else
 						the_vga_draw_frame_write_a_pixel <= 1'b0; // draw desert
-							
-					//Incrementing
-					
-						
-							/*if(drawX < (BOXH - 1'b1))
-								drawX <= drawX + 1'b1;
-							else begin
-								drawX <= 10'd0;
-								if(drawY < (BOXV - 1'b1))
-									drawY <= drawY + 1'b1;
-								else begin
-									make_blue_box <= 1'b1;
-									drawX <= 10'b0;
-									drawY <= 10'b0;
-								end
-							end*/
 				end
 				
 // ------------------- BLUE BULLET CLEANUP -------------------------	
@@ -1456,27 +1391,6 @@ begin
 					end
 					else
 						the_vga_draw_frame_write_a_pixel <= 1'b0;
-
-					
-					/*case (blue_bullet_direction)
-						4'd0:
-						begin
-							the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_bbx)) + (prev_bby);
-						end
-						4'd1:
-						begin
-							the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_bbx)) + (prev_bby);
-						end
-						4'd2:
-						begin
-							the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_bbx)) + (prev_bby);
-						end
-						4'd3:
-						begin
-							the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_bbx)) + (prev_bby);
-						end
-						default: the_vga_draw_frame_write_mem_address <= (15'd120 * (bbx)) + (bby);
-					endcase*/
 				end
 
 // ----------------- RED BULLET DRAW ----------------------
@@ -1534,68 +1448,6 @@ begin
 					else
 						the_vga_draw_frame_write_a_pixel <= 1'b0;
 				end
-				
-				
-				
-					/*if(blue_stop == 1'b0) begin
-						//make_blue_box <= 1'b0;
-						the_vga_draw_frame_write_mem_data <= 24'hF7D88F;
-						case (blue_direction)
-							4'd0: //down
-							begin
-								
-								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_bbx + drawX)) + prev_bby;
-								the_vga_draw_frame_write_a_pixel <= 1'b1;
-								
-								
-								
-								if(drawX < (BOXH - 1'b1))
-									drawX <= drawX + 1'b1;
-								else begin
-									blue_stop <= 1'b1;
-									drawX <= 10'b0;
-									drawY <= 10'b0;
-								end
-							end
-							4'd1: //up
-							begin
-								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_BX + drawX)) + (prev_BY + BOXV - 1'b1);
-								the_vga_draw_frame_write_a_pixel <= 1'b1;
-								if(drawX < (BOXH - 1'b1))
-									drawX <= drawX + 1'b1;
-								else begin
-									blue_stop <= 1'b1;
-									drawX <= 10'b0;
-									drawY <= 10'b0;
-								end
-							end
-							4'd2: //left
-							begin
-								the_vga_draw_frame_write_mem_address <= (15'd120 * (prev_BX + BOXH - 1'b1)) + (prev_BY + drawY);
-								the_vga_draw_frame_write_a_pixel <= 1'b1;
-								if(drawY < (BOXV - 1'b1))
-									drawY <= drawY + 1'b1;
-								else begin
-									blue_stop <= 1'b1;
-									drawX <= 10'b0;
-									drawY <= 10'b0;
-								end
-							end
-							4'd3: //right
-							begin
-								the_vga_draw_frame_write_mem_address <= (15'd120 * prev_BX) + (prev_BY + drawY);
-								the_vga_draw_frame_write_a_pixel <= 1'b1;
-								if(drawY < (BOXV - 1'b1))
-									drawY <= drawY + 1'b1;
-								else begin
-									blue_stop <= 1'b1;
-									drawX <= 10'b0;
-									drawY <= 10'b0;
-								end
-							end
-						endcase
-					end
-				end*/
 				WAIT_MOVE:
 				begin
 					the_vga_draw_frame_write_a_pixel <= 1'b0;

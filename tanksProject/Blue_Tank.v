@@ -242,8 +242,6 @@ always @ (posedge clk or negedge rst) begin
 				DONE:
 				begin
 					erase_reg <= 1'b0;					
-					//step_en_out_main <= 1'b0;
-					//step_en_in_main <= 1'b0;
 				end
 				default:  erase_reg <= 1'b0;
 		endcase

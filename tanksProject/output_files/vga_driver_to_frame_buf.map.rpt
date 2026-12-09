@@ -1,6 +1,6 @@
 Analysis & Synthesis report for vga_driver_to_frame_buf
-Sat Dec  5 10:22:28 2026
-Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+Wed Dec  9 13:17:27 2026
+Quartus Prime Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
 
 
 ---------------------
@@ -121,7 +121,7 @@ Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
 ----------------
 ; Legal Notice ;
 ----------------
-Copyright (C) 2023  Intel Corporation. All rights reserved.
+Copyright (C) 2024  Intel Corporation. All rights reserved.
 Your use of Intel Corporation's design tools, logic functions 
 and other software and tools, and any partner logic 
 functions, and any output files from any of the foregoing 
@@ -141,8 +141,8 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +---------------------------------+------------------------------------------------+
-; Analysis & Synthesis Status     ; Successful - Sat Dec  5 10:22:28 2026          ;
-; Quartus Prime Version           ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Analysis & Synthesis Status     ; Successful - Wed Dec  9 13:17:27 2026          ;
+; Quartus Prime Version           ; 23.1std.1 Build 993 05/14/2024 SC Lite Edition ;
 ; Revision Name                   ; vga_driver_to_frame_buf                        ;
 ; Top-level Entity Name           ; vga_driver_to_frame_buf                        ;
 ; Family                          ; Cyclone V                                      ;
@@ -254,23 +254,22 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------+-------------+
 ; Processors                 ; Number      ;
 +----------------------------+-------------+
-; Number detected on machine ; 12          ;
-; Maximum allowed            ; 12          ;
+; Number detected on machine ; 28          ;
+; Maximum allowed            ; 16          ;
 ;                            ;             ;
-; Average used               ; 1.00        ;
-; Maximum used               ; 12          ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 16          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
 ;     Processor 2            ;   0.1%      ;
-;     Processor 3            ;   0.0%      ;
+;     Processor 3            ;   0.1%      ;
 ;     Processor 4            ;   0.0%      ;
 ;     Processor 5            ;   0.0%      ;
 ;     Processor 6            ;   0.0%      ;
 ;     Processor 7            ;   0.0%      ;
 ;     Processor 8            ;   0.0%      ;
-;     Processor 9            ;   0.0%      ;
-;     Processors 10-12       ;   0.0%      ;
+;     Processors 9-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
@@ -279,28 +278,28 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------+-----------------+----------------------------------+---------------------------------------------------------------------------------+---------+
 ; File Name with User-Entered Path ; Used in Netlist ; File Type                        ; File Name with Absolute Path                                                    ; Library ;
 +----------------------------------+-----------------+----------------------------------+---------------------------------------------------------------------------------+---------+
-; flagmap.v                        ; yes             ; User Verilog HDL File            ; C:/tanksProject/flagmap.v                                                       ;         ;
-; redbullet.v                      ; yes             ; User Verilog HDL File            ; C:/tanksProject/redbullet.v                                                     ;         ;
-; left_wall.v                      ; yes             ; User Verilog HDL File            ; C:/tanksProject/left_wall.v                                                     ;         ;
-; Red_Tank.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/Red_Tank.v                                                      ;         ;
-; Blue_Tank.v                      ; yes             ; User Verilog HDL File            ; C:/tanksProject/Blue_Tank.v                                                     ;         ;
-; desert.mif                       ; yes             ; User Memory Initialization File  ; C:/tanksProject/desert.mif                                                      ;         ;
-; verificare.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/verificare.v                                                    ;         ;
-; SIPO.v                           ; yes             ; User Verilog HDL File            ; C:/tanksProject/SIPO.v                                                          ;         ;
-; ps2.v                            ; yes             ; User Verilog HDL File            ; C:/tanksProject/ps2.v                                                           ;         ;
-; latch_D_ck.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/latch_D_ck.v                                                    ;         ;
-; vga_frame_driver.v               ; yes             ; User Verilog HDL File            ; C:/tanksProject/vga_frame_driver.v                                              ;         ;
-; vga_frame.v                      ; yes             ; User Wizard-Generated File       ; C:/tanksProject/vga_frame.v                                                     ;         ;
-; debounce.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/debounce.v                                                      ;         ;
-; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File            ; C:/tanksProject/vga_driver_to_frame_buf.v                                       ;         ;
-; vga_driver.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/vga_driver.v                                                    ;         ;
-; btankmap.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/btankmap.v                                                      ;         ;
-; rtankmap.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/rtankmap.v                                                      ;         ;
-; right_wall.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/right_wall.v                                                    ;         ;
-; top_wall.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/top_wall.v                                                      ;         ;
-; bottom_wall.v                    ; yes             ; User Verilog HDL File            ; C:/tanksProject/bottom_wall.v                                                   ;         ;
-; bluebullet.v                     ; yes             ; User Verilog HDL File            ; C:/tanksProject/bluebullet.v                                                    ;         ;
-; barriers.v                       ; yes             ; User Verilog HDL File            ; C:/tanksProject/barriers.v                                                      ;         ;
+; flagmap.v                        ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/flagmap.v                                          ;         ;
+; redbullet.v                      ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/redbullet.v                                        ;         ;
+; left_wall.v                      ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/left_wall.v                                        ;         ;
+; Red_Tank.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/Red_Tank.v                                         ;         ;
+; Blue_Tank.v                      ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/Blue_Tank.v                                        ;         ;
+; desert.mif                       ; yes             ; User Memory Initialization File  ; M:/tanksProject/tanksProject/desert.mif                                         ;         ;
+; verificare.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/verificare.v                                       ;         ;
+; SIPO.v                           ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/SIPO.v                                             ;         ;
+; ps2.v                            ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/ps2.v                                              ;         ;
+; latch_D_ck.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/latch_D_ck.v                                       ;         ;
+; vga_frame_driver.v               ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/vga_frame_driver.v                                 ;         ;
+; vga_frame.v                      ; yes             ; User Wizard-Generated File       ; M:/tanksProject/tanksProject/vga_frame.v                                        ;         ;
+; debounce.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/debounce.v                                         ;         ;
+; vga_driver_to_frame_buf.v        ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v                          ;         ;
+; vga_driver.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/vga_driver.v                                       ;         ;
+; btankmap.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/btankmap.v                                         ;         ;
+; rtankmap.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/rtankmap.v                                         ;         ;
+; right_wall.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/right_wall.v                                       ;         ;
+; top_wall.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/top_wall.v                                         ;         ;
+; bottom_wall.v                    ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/bottom_wall.v                                      ;         ;
+; bluebullet.v                     ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/bluebullet.v                                       ;         ;
+; barriers.v                       ; yes             ; User Verilog HDL File            ; M:/tanksProject/tanksProject/barriers.v                                         ;         ;
 ; altsyncram.tdf                   ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf        ;         ;
 ; stratix_ram_block.inc            ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/stratix_ram_block.inc ;         ;
 ; lpm_mux.inc                      ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/lpm_mux.inc           ;         ;
@@ -310,10 +309,10 @@ https://fpgasoftware.intel.com/eula.
 ; altrom.inc                       ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altrom.inc            ;         ;
 ; altram.inc                       ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altram.inc            ;         ;
 ; altdpram.inc                     ; yes             ; Megafunction                     ; c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altdpram.inc          ;         ;
-; db/altsyncram_5ko1.tdf           ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/altsyncram_5ko1.tdf                                          ;         ;
-; db/decode_8la.tdf                ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/decode_8la.tdf                                               ;         ;
-; db/decode_11a.tdf                ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/decode_11a.tdf                                               ;         ;
-; db/mux_6hb.tdf                   ; yes             ; Auto-Generated Megafunction      ; C:/tanksProject/db/mux_6hb.tdf                                                  ;         ;
+; db/altsyncram_5ko1.tdf           ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf                             ;         ;
+; db/decode_8la.tdf                ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/decode_8la.tdf                                  ;         ;
+; db/decode_11a.tdf                ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/decode_11a.tdf                                  ;         ;
+; db/mux_6hb.tdf                   ; yes             ; Auto-Generated Megafunction      ; M:/tanksProject/tanksProject/db/mux_6hb.tdf                                     ;         ;
 +----------------------------------+-----------------+----------------------------------+---------------------------------------------------------------------------------+---------+
 
 
@@ -1325,8 +1324,6 @@ Encoding Type:  One-Hot
 ; VIRTUAL_PIXEL_HEIGHT ; 0000000001111000 ; Unsigned Binary                               ;
 ; INIT                 ; 00001000         ; Unsigned Binary                               ;
 ; HARD_RST             ; 00010010         ; Unsigned Binary                               ;
-; BLUE_KEY_SEL         ; 00001001         ; Unsigned Binary                               ;
-; RED_KEY_SEL          ; 00001010         ; Unsigned Binary                               ;
 ; MOVE                 ; 00001011         ; Unsigned Binary                               ;
 ; BLUE_DRAW            ; 00001100         ; Unsigned Binary                               ;
 ; RED_DRAW             ; 00001101         ; Unsigned Binary                               ;
@@ -2374,7 +2371,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:16     ;
+; Top            ; 00:00:07     ;
 +----------------+--------------+
 
 
@@ -2383,85 +2380,70 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------+
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
-    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
-    Info: Copyright (C) 2023  Intel Corporation. All rights reserved.
-    Info: Your use of Intel Corporation's design tools, logic functions 
-    Info: and other software and tools, and any partner logic 
-    Info: functions, and any output files from any of the foregoing 
-    Info: (including device programming or simulation files), and any 
-    Info: associated documentation or information are expressly subject 
-    Info: to the terms and conditions of the Intel Program License 
-    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
-    Info: the Intel FPGA IP License Agreement, or other applicable license
-    Info: agreement, including, without limitation, that your use is for
-    Info: the sole purpose of programming logic devices manufactured by
-    Info: Intel and sold by Intel or its authorized distributors.  Please
-    Info: refer to the applicable agreement for further details, at
-    Info: https://fpgasoftware.intel.com/eula.
-    Info: Processing started: Sat Dec  5 10:22:00 2026
+    Info: Version 23.1std.1 Build 993 05/14/2024 SC Lite Edition
+    Info: Processing started: Wed Dec  9 13:17:09 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off vga_driver_to_frame_buf -c vga_driver_to_frame_buf
-Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (20030): Parallel compilation is enabled and will use 16 of the 20 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file flagmap.v
-    Info (12023): Found entity 1: flagmap File: C:/tanksProject/flagmap.v Line: 1
+    Info (12023): Found entity 1: flagmap File: M:/tanksProject/tanksProject/flagmap.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file redbullet.v
-    Info (12023): Found entity 1: redbullet File: C:/tanksProject/redbullet.v Line: 1
+    Info (12023): Found entity 1: redbullet File: M:/tanksProject/tanksProject/redbullet.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file left_wall.v
-    Info (12023): Found entity 1: left_wall File: C:/tanksProject/left_wall.v Line: 1
+    Info (12023): Found entity 1: left_wall File: M:/tanksProject/tanksProject/left_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file red_tank.v
-    Info (12023): Found entity 1: Red_Tank File: C:/tanksProject/Red_Tank.v Line: 1
+    Info (12023): Found entity 1: Red_Tank File: M:/tanksProject/tanksProject/Red_Tank.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file blue_tank.v
-    Info (12023): Found entity 1: Blue_Tank File: C:/tanksProject/Blue_Tank.v Line: 1
+    Info (12023): Found entity 1: Blue_Tank File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file verificare.v
-    Info (12023): Found entity 1: verificare File: C:/tanksProject/verificare.v Line: 1
+    Info (12023): Found entity 1: verificare File: M:/tanksProject/tanksProject/verificare.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file sipo.v
-    Info (12023): Found entity 1: SIPO File: C:/tanksProject/SIPO.v Line: 1
+    Info (12023): Found entity 1: SIPO File: M:/tanksProject/tanksProject/SIPO.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file ps2.v
-    Info (12023): Found entity 1: ps2 File: C:/tanksProject/ps2.v Line: 1
+    Info (12023): Found entity 1: ps2 File: M:/tanksProject/tanksProject/ps2.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file latch_d_ck.v
-    Info (12023): Found entity 1: latch_D_ck File: C:/tanksProject/latch_D_ck.v Line: 1
+    Info (12023): Found entity 1: latch_D_ck File: M:/tanksProject/tanksProject/latch_D_ck.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file testcounting.v
-    Info (12023): Found entity 1: testCounting File: C:/tanksProject/testCounting.v Line: 1
+    Info (12023): Found entity 1: testCounting File: M:/tanksProject/tanksProject/testCounting.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame_driver.v
-    Info (12023): Found entity 1: vga_frame_driver File: C:/tanksProject/vga_frame_driver.v Line: 1
+    Info (12023): Found entity 1: vga_frame_driver File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_frame.v
-    Info (12023): Found entity 1: vga_frame File: C:/tanksProject/vga_frame.v Line: 40
+    Info (12023): Found entity 1: vga_frame File: M:/tanksProject/tanksProject/vga_frame.v Line: 40
 Info (12021): Found 2 design units, including 2 entities, in source file debounce.v
-    Info (12023): Found entity 1: debounce_switches File: C:/tanksProject/debounce.v Line: 1
-    Info (12023): Found entity 2: debounce File: C:/tanksProject/debounce.v Line: 29
+    Info (12023): Found entity 1: debounce_switches File: M:/tanksProject/tanksProject/debounce.v Line: 1
+    Info (12023): Found entity 2: debounce File: M:/tanksProject/tanksProject/debounce.v Line: 29
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver_to_frame_buf.v
-    Info (12023): Found entity 1: vga_driver_to_frame_buf File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 1
+    Info (12023): Found entity 1: vga_driver_to_frame_buf File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file vga_driver.v
-    Info (12023): Found entity 1: vga_driver File: C:/tanksProject/vga_driver.v Line: 11
+    Info (12023): Found entity 1: vga_driver File: M:/tanksProject/tanksProject/vga_driver.v Line: 11
 Info (12021): Found 1 design units, including 1 entities, in source file subcount.v
-    Info (12023): Found entity 1: subcount File: C:/tanksProject/subcount.v Line: 1
+    Info (12023): Found entity 1: subcount File: M:/tanksProject/tanksProject/subcount.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file btankmap.v
-    Info (12023): Found entity 1: btankmap File: C:/tanksProject/btankmap.v Line: 1
-Warning (10090): Verilog HDL syntax warning at rtankmap.v(138): extra block comment delimiter characters /* within block comment File: C:/tanksProject/rtankmap.v Line: 138
+    Info (12023): Found entity 1: btankmap File: M:/tanksProject/tanksProject/btankmap.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file rtankmap.v
-    Info (12023): Found entity 1: rtankmap File: C:/tanksProject/rtankmap.v Line: 1
+    Info (12023): Found entity 1: rtankmap File: M:/tanksProject/tanksProject/rtankmap.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file right_wall.v
-    Info (12023): Found entity 1: right_wall File: C:/tanksProject/right_wall.v Line: 1
+    Info (12023): Found entity 1: right_wall File: M:/tanksProject/tanksProject/right_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file top_wall.v
-    Info (12023): Found entity 1: top_wall File: C:/tanksProject/top_wall.v Line: 1
+    Info (12023): Found entity 1: top_wall File: M:/tanksProject/tanksProject/top_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file bottom_wall.v
-    Info (12023): Found entity 1: bottom_wall File: C:/tanksProject/bottom_wall.v Line: 1
+    Info (12023): Found entity 1: bottom_wall File: M:/tanksProject/tanksProject/bottom_wall.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file bluebullet.v
-    Info (12023): Found entity 1: bluebullet File: C:/tanksProject/bluebullet.v Line: 1
+    Info (12023): Found entity 1: bluebullet File: M:/tanksProject/tanksProject/bluebullet.v Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file barriers.v
-    Info (12023): Found entity 1: barriers File: C:/tanksProject/barriers.v Line: 1
+    Info (12023): Found entity 1: barriers File: M:/tanksProject/tanksProject/barriers.v Line: 1
 Info (12127): Elaborating entity "vga_driver_to_frame_buf" for the top level hierarchy
-Info (10264): Verilog HDL Case Statement information at vga_driver_to_frame_buf.v(650): all case item expressions in this case statement are onehot File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 650
-Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 112
-Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: C:/tanksProject/debounce.v Line: 8
-Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: C:/tanksProject/debounce.v Line: 59
-Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: C:/tanksProject/debounce.v Line: 95
-Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 149
-Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: C:/tanksProject/vga_frame_driver.v Line: 157
-Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: C:/tanksProject/vga_frame_driver.v Line: 214
-Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: C:/tanksProject/vga_frame_driver.v Line: 51
-Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/tanksProject/vga_frame.v Line: 86
-Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: C:/tanksProject/vga_frame.v Line: 86
-Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: C:/tanksProject/vga_frame.v Line: 86
+Info (10264): Verilog HDL Case Statement information at vga_driver_to_frame_buf.v(651): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 651
+Info (12128): Elaborating entity "debounce_switches" for hierarchy "debounce_switches:db" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 112
+Info (12128): Elaborating entity "debounce" for hierarchy "debounce_switches:db|debounce:db0" File: M:/tanksProject/tanksProject/debounce.v Line: 8
+Info (10264): Verilog HDL Case Statement information at debounce.v(59): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/debounce.v Line: 59
+Info (10264): Verilog HDL Case Statement information at debounce.v(95): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/debounce.v Line: 95
+Info (12128): Elaborating entity "vga_frame_driver" for hierarchy "vga_frame_driver:my_frame_driver" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 149
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(157): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 157
+Info (10264): Verilog HDL Case Statement information at vga_frame_driver.v(214): all case item expressions in this case statement are onehot File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 214
+Info (12128): Elaborating entity "vga_frame" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0" File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 51
+Info (12128): Elaborating entity "altsyncram" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
+Info (12130): Elaborated megafunction instantiation "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
+Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component" with the following parameter: File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
     Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
     Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
     Info (12134): Parameter "init_file" = "desert.mif"
@@ -2478,105 +2460,105 @@ Info (12133): Instantiated megafunction "vga_frame_driver:my_frame_driver|vga_fr
     Info (12134): Parameter "width_a" = "24"
     Info (12134): Parameter "width_byteena_a" = "1"
 Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_5ko1.tdf
-    Info (12023): Found entity 1: altsyncram_5ko1 File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 34
+    Info (12023): Found entity 1: altsyncram_5ko1 File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 34
 Info (12128): Elaborating entity "altsyncram_5ko1" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated" File: c:/intelfpga_lite/23.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
-Critical Warning (127005): Memory depth (32768) in the design file differs from memory depth (19200) in the Memory Initialization File "C:/tanksProject/desert.mif" -- setting initial value for remaining addresses to 0 File: C:/tanksProject/vga_frame.v Line: 86
+Critical Warning (127005): Memory depth (32768) in the design file differs from memory depth (19200) in the Memory Initialization File "M:/tanksProject/tanksProject/desert.mif" -- setting initial value for remaining addresses to 0 File: M:/tanksProject/tanksProject/vga_frame.v Line: 86
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_8la.tdf
-    Info (12023): Found entity 1: decode_8la File: C:/tanksProject/db/decode_8la.tdf Line: 23
-Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_8la:decode3" File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 44
+    Info (12023): Found entity 1: decode_8la File: M:/tanksProject/tanksProject/db/decode_8la.tdf Line: 23
+Info (12128): Elaborating entity "decode_8la" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_8la:decode3" File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 44
 Info (12021): Found 1 design units, including 1 entities, in source file db/decode_11a.tdf
-    Info (12023): Found entity 1: decode_11a File: C:/tanksProject/db/decode_11a.tdf Line: 23
-Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_11a:rden_decode" File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 45
+    Info (12023): Found entity 1: decode_11a File: M:/tanksProject/tanksProject/db/decode_11a.tdf Line: 23
+Info (12128): Elaborating entity "decode_11a" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|decode_11a:rden_decode" File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 45
 Info (12021): Found 1 design units, including 1 entities, in source file db/mux_6hb.tdf
-    Info (12023): Found entity 1: mux_6hb File: C:/tanksProject/db/mux_6hb.tdf Line: 23
-Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|mux_6hb:mux2" File: C:/tanksProject/db/altsyncram_5ko1.tdf Line: 46
-Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: C:/tanksProject/vga_frame_driver.v Line: 139
-Info (12128): Elaborating entity "Blue_Tank" for hierarchy "Blue_Tank:my_Blue_Tank" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 194
-Info (12128): Elaborating entity "left_wall" for hierarchy "Blue_Tank:my_Blue_Tank|left_wall:lw" File: C:/tanksProject/Blue_Tank.v Line: 23
-Info (12128): Elaborating entity "right_wall" for hierarchy "Blue_Tank:my_Blue_Tank|right_wall:rw" File: C:/tanksProject/Blue_Tank.v Line: 24
-Info (12128): Elaborating entity "top_wall" for hierarchy "Blue_Tank:my_Blue_Tank|top_wall:tw" File: C:/tanksProject/Blue_Tank.v Line: 25
-Info (12128): Elaborating entity "bottom_wall" for hierarchy "Blue_Tank:my_Blue_Tank|bottom_wall:bw" File: C:/tanksProject/Blue_Tank.v Line: 26
-Info (12128): Elaborating entity "barriers" for hierarchy "Blue_Tank:my_Blue_Tank|barriers:blue_tank_barriers" File: C:/tanksProject/Blue_Tank.v Line: 48
-Info (12128): Elaborating entity "Red_Tank" for hierarchy "Red_Tank:my_Red_Tank" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 207
-Info (12128): Elaborating entity "btankmap" for hierarchy "btankmap:bluesprite" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 222
-Info (12128): Elaborating entity "rtankmap" for hierarchy "rtankmap:redsprite" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 223
-Info (12128): Elaborating entity "flagmap" for hierarchy "flagmap:flagsprite" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 224
-Info (12128): Elaborating entity "bluebullet" for hierarchy "bluebullet:my_blue_bullet" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 239
-Info (12128): Elaborating entity "redbullet" for hierarchy "redbullet:my_red_bullet" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 254
-Info (12128): Elaborating entity "ps2" for hierarchy "ps2:my_keyboard" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 436
-Warning (10230): Verilog HDL assignment warning at ps2.v(36): truncated value with size 32 to match size of target (1) File: C:/tanksProject/ps2.v Line: 36
-Info (12128): Elaborating entity "latch_D_ck" for hierarchy "ps2:my_keyboard|latch_D_ck:lceas" File: C:/tanksProject/ps2.v Line: 21
-Info (12128): Elaborating entity "SIPO" for hierarchy "ps2:my_keyboard|SIPO:register" File: C:/tanksProject/ps2.v Line: 24
-Info (12128): Elaborating entity "verificare" for hierarchy "ps2:my_keyboard|verificare:ver" File: C:/tanksProject/ps2.v Line: 32
+    Info (12023): Found entity 1: mux_6hb File: M:/tanksProject/tanksProject/db/mux_6hb.tdf Line: 23
+Info (12128): Elaborating entity "mux_6hb" for hierarchy "vga_frame_driver:my_frame_driver|vga_frame:vga_memory0|altsyncram:altsyncram_component|altsyncram_5ko1:auto_generated|mux_6hb:mux2" File: M:/tanksProject/tanksProject/db/altsyncram_5ko1.tdf Line: 46
+Info (12128): Elaborating entity "vga_driver" for hierarchy "vga_frame_driver:my_frame_driver|vga_driver:the_vga" File: M:/tanksProject/tanksProject/vga_frame_driver.v Line: 139
+Info (12128): Elaborating entity "Blue_Tank" for hierarchy "Blue_Tank:my_Blue_Tank" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 194
+Info (12128): Elaborating entity "left_wall" for hierarchy "Blue_Tank:my_Blue_Tank|left_wall:lw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 23
+Info (12128): Elaborating entity "right_wall" for hierarchy "Blue_Tank:my_Blue_Tank|right_wall:rw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 24
+Info (12128): Elaborating entity "top_wall" for hierarchy "Blue_Tank:my_Blue_Tank|top_wall:tw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 25
+Info (12128): Elaborating entity "bottom_wall" for hierarchy "Blue_Tank:my_Blue_Tank|bottom_wall:bw" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 26
+Info (12128): Elaborating entity "barriers" for hierarchy "Blue_Tank:my_Blue_Tank|barriers:blue_tank_barriers" File: M:/tanksProject/tanksProject/Blue_Tank.v Line: 48
+Info (12128): Elaborating entity "Red_Tank" for hierarchy "Red_Tank:my_Red_Tank" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 207
+Info (12128): Elaborating entity "btankmap" for hierarchy "btankmap:bluesprite" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 222
+Info (12128): Elaborating entity "rtankmap" for hierarchy "rtankmap:redsprite" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 223
+Info (12128): Elaborating entity "flagmap" for hierarchy "flagmap:flagsprite" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 224
+Info (12128): Elaborating entity "bluebullet" for hierarchy "bluebullet:my_blue_bullet" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 239
+Info (12128): Elaborating entity "redbullet" for hierarchy "redbullet:my_red_bullet" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 254
+Info (12128): Elaborating entity "ps2" for hierarchy "ps2:my_keyboard" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 437
+Warning (10230): Verilog HDL assignment warning at ps2.v(36): truncated value with size 32 to match size of target (1) File: M:/tanksProject/tanksProject/ps2.v Line: 36
+Info (12128): Elaborating entity "latch_D_ck" for hierarchy "ps2:my_keyboard|latch_D_ck:lceas" File: M:/tanksProject/tanksProject/ps2.v Line: 21
+Info (12128): Elaborating entity "SIPO" for hierarchy "ps2:my_keyboard|SIPO:register" File: M:/tanksProject/tanksProject/ps2.v Line: 24
+Info (12128): Elaborating entity "verificare" for hierarchy "ps2:my_keyboard|verificare:ver" File: M:/tanksProject/tanksProject/ps2.v Line: 32
 Warning (12241): 5 hierarchies have connectivity warnings - see the Connectivity Checks report folder
 Warning (13039): The following bidirectional pins have no drivers
-    Warning (13040): bidirectional pin "PS2_CLK" has no driver File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 58
-    Warning (13040): bidirectional pin "PS2_DAT" has no driver File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 60
+    Warning (13040): bidirectional pin "PS2_CLK" has no driver File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 58
+    Warning (13040): bidirectional pin "PS2_DAT" has no driver File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 60
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "HEX0[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX0[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 40
-    Warning (13410): Pin "HEX1[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX1[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 41
-    Warning (13410): Pin "HEX2[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX2[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 42
-    Warning (13410): Pin "HEX3[0]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[1]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[2]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[3]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[4]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[5]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "HEX3[6]" is stuck at GND File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 43
-    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 80
+    Warning (13410): Pin "HEX0[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX0[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 40
+    Warning (13410): Pin "HEX1[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX1[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 41
+    Warning (13410): Pin "HEX2[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX2[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 42
+    Warning (13410): Pin "HEX3[0]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[1]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[2]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[3]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[4]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[5]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "HEX3[6]" is stuck at GND File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 43
+    Warning (13410): Pin "VGA_SYNC_N" is stuck at VCC File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 80
 Info (286030): Timing-Driven Synthesis is running
 Info (17049): 329 registers lost all their fanouts during netlist optimizations.
-Info (144001): Generated suppressed messages file C:/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg
+Info (144001): Generated suppressed messages file M:/tanksProject/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
 Warning (21074): Design contains 13 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "KEY[0]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "KEY[1]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "KEY[2]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "KEY[3]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 52
-    Warning (15610): No output dependent on input pin "SW[9]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "KEY[0]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "KEY[1]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "KEY[2]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "KEY[3]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 52
+    Warning (15610): No output dependent on input pin "SW[9]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[8]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[7]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[6]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[5]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[4]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[3]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[2]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
+    Warning (15610): No output dependent on input pin "SW[1]" File: M:/tanksProject/tanksProject/vga_driver_to_frame_buf.v Line: 64
 Info (21057): Implemented 4904 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 15 input pins
     Info (21059): Implemented 67 output pins
     Info (21060): Implemented 2 bidirectional pins
     Info (21061): Implemented 4532 logic cells
     Info (21064): Implemented 288 RAM segments
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 51 warnings
-    Info: Peak virtual memory: 4925 megabytes
-    Info: Processing ended: Sat Dec  5 10:22:28 2026
-    Info: Elapsed time: 00:00:28
-    Info: Total CPU time (on all processors): 00:00:39
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 50 warnings
+    Info: Peak virtual memory: 4937 megabytes
+    Info: Processing ended: Wed Dec  9 13:17:27 2026
+    Info: Elapsed time: 00:00:18
+    Info: Total CPU time (on all processors): 00:00:20
 
 
 +------------------------------------------+
 ; Analysis & Synthesis Suppressed Messages ;
 +------------------------------------------+
-The suppressed messages can be found in C:/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg.
+The suppressed messages can be found in M:/tanksProject/tanksProject/output_files/vga_driver_to_frame_buf.map.smsg.
 
 
