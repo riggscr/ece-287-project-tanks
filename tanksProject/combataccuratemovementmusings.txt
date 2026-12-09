@@ -1,0 +1,51 @@
+module Blue_Tank(input rst, input clk, )
+
+blue_dir 0 down
+blue_dir 1 up
+blue_dir 2 left
+blue_dir 3 right
+
+blue_dir_wire[1] moves tank forward
+
+blue_dir_wire[2] & [3] set direction
+
+if blue_dir_wire[1] is 1'b1 && blue_dir_wire[3] is held
+if frame_done == 1'b1 && blue_dire_wire[3]
+	idx = idx + 1'b1;
+	blue_direction_reg[idx]
+
+start left:
+
+pressing blue_dir_wire[3] // clockwise
+*last movement direction needs to be saved*
+right = 0
+southeast = 1
+down = 2
+southwest = 3
+left = 4
+northwest = 5
+up = 6
+northeast = 7
+
+pressing blue_dire_wire[2] // counter clockwise
+*last movement direction needs to be saved*
+left = 0
+southwest = 1
+down = 2
+southeast = 3
+right = 4
+northeast = 5
+up = 5
+northwest = 7
+
+in actual program
+right = 3
+left = 2
+down = 0
+up = 1
+northeast = 4
+southeast = 5
+southwest = 6
+northwest = 7
+
+

@@ -1,0 +1,2 @@
+module bullet(input key, input Xbarrel, input Ybarrel, output reg done)
+

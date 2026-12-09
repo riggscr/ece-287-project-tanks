@@ -1,1 +1,3 @@
-Warning (10268): Verilog HDL information at vga_driver.v(60): always construct contains both blocking and non-blocking assignments File: M:/ece_287/VGA_ON_DE1_SOC_2024/VGA_ON_DE1_SOC_2024/vga_driver_to_frame_buf/vga_driver.v Line: 60
+Info (10281): Verilog HDL Declaration information at vga_driver_to_frame_buf.v(232): object "bb_draw" differs only in case from object "BB_DRAW" in the same scope File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 232
+Info (10281): Verilog HDL Declaration information at vga_driver_to_frame_buf.v(247): object "rb_draw" differs only in case from object "RB_DRAW" in the same scope File: C:/tanksProject/vga_driver_to_frame_buf.v Line: 247
+Warning (10268): Verilog HDL information at vga_driver.v(60): always construct contains both blocking and non-blocking assignments File: C:/tanksProject/vga_driver.v Line: 60

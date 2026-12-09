@@ -1,0 +1,83 @@
+module Red_Tank(input rst, input clk, input [3:0]red_dir_wire, output reg [9:0]redX, output reg [9:0]redY,
+output reg [9:0]prev_RX, output reg [9:0]prev_RY, output wire [3:0] red_direction);
+
+
+
+reg [1:0] S;
+reg [1:0] NS:
+
+reg [3:0]red_direction_reg;
+assign red_direction = red_direction_reg;
+
+parameter	KEY_SEL = 4'd1,
+				MOVE = 4'd2;
+
+always @ (posedge clk or negedge rst) begin
+	if(rst == 1'b0)
+		S <= RESET;
+	else
+		S <= NS;
+end
+
+always @ (*) begin
+	case(S)
+		KEY_SEL: NS = MOVE;
+		MOVE : NS = KEY_SEL;
+		default : NS = KEY_SEL;
+	endcase
+end
+
+always @ (posedge clk or negedge rst) begin
+	if(rst == 1'b0) begin
+		redX <= 10'd5;
+		redY <= 10'd60;
+		prev_RX <= 10'd0;
+		prev_RY <= 10'd0;
+	end
+	else begin
+		case(S)
+			KEY_SEL: begin
+				if(red_dir_wire[0] == 1'b1)
+					red_direction_reg <= 4'd0;
+				else if(red_dir_wire[1] == 1'd1)
+					red_direction_reg <= 4'd1;
+				else if(red_dir_wire[2] == 1'd1)
+					red_direction_reg <= 4'd2;
+				else if(red_dir_wire[3] == 1'd1)
+					red_direction_reg <= 4'd3;
+				end
+			MOVE: begin
+				case (red_direction_reg)
+						4'd0: //down
+						begin
+							prev_BX <= redX;
+							prev_BY <= redY;							
+							redY <= (redY < 10'd119) ? redY + 1'b1 : redY;
+						end
+						4'd1: //up
+						begin
+							prev_BX <= redX;
+							prev_BY <= redY;
+							redY <= (redY > 10'd0) ? redY - 1'b1 : redY;
+						end
+						4'd2: //left
+						begin
+							prev_BX <= redX;
+							prev_BY <= redY;
+							redX <= (redX > 10'd0) ? redX - 1'b1 : redX;
+						end
+						4'd3: //right
+						begin
+							prev_BX <= redX;
+							prev_BY <= redY;
+							redX <= (redX < 10'd159) ? redX + 1'b1 : redX;
+						end
+					endcase
+				end
+		endcase
+	end
+end
+
+
+
+endmodule
