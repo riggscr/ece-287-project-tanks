@@ -44,6 +44,8 @@ right_wall  rw(right_wall_x,  right_wall_y,  right_wall_depth,  right_wall_width
 top_wall    tw(top_wall_x,    top_wall_y,    top_wall_depth,    top_wall_width);
 bottom_wall bw(bottom_wall_x, bottom_wall_y, bottom_wall_depth, bottom_wall_width);
 
+
+//used for checking bullet collision on spawn
 reg [9:0] spawn_bbx;
 reg [9:0] spawn_bby;
 always @ (*) begin
@@ -62,6 +64,7 @@ always @ (*) begin
 	endcase
 end
 
+//code for the future position of the bullet
 reg [9:0] next_bbx;
 reg [9:0] next_bby;
 always @ (*) begin
