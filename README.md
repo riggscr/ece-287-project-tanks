@@ -9,7 +9,6 @@ A two-player, 8-directional tank battle game implemented in Verilog for an FPGA.
 - **8-Directional Tank Movement:** Smooth clockwise/counter-clockwise rotation with spin cooldown and forward driving.
 - **Projectile & Collision System:** Real-time collision detection between tanks, bullets, and arena walls, including hit flags for scoring/resetting.
 - **Custom Sprite Rendering:** Hardware-rendered sprites for 8-directional tanks and a 6×7 flag objective.
-- **Hardware Input Debouncing:** Built-in 100-cycle debouncer for 18 physical FPGA switches (`SW[17:0]`).
 
 ## How to Build and Run
 1. **Clone the repository:**
