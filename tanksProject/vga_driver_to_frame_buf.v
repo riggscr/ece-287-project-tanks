@@ -1,8 +1,5 @@
 module vga_driver_to_frame_buf	(
 
-	//////////// CLOCK //////////
-	input 		          		CLOCK_50,
-	
 	//////////// SEG7 //////////
 	output		     [6:0]		HEX0,
 	output		     [6:0]		HEX1,
@@ -117,18 +114,12 @@ reg bullet_en_in_main_blue;
 // red bullet step enable
 reg bullet_en_in_main_red;
 
-// blue tank spin enable
-reg blue_spin;
-
-// red tank spin enable
-reg red_spin;
-
 reg [7:0]S;
 reg [7:0]NS;
 reg game_reset;
 
 
-// Blue Tank Personalities
+// Blue Box Personalities
 wire [9:0] blueX;
 wire [9:0] blueY;
 wire [9:0] prev_BX;
@@ -139,11 +130,11 @@ wire bdraw;
 wire b_erase;
 
 // blue tank module instantiation
-Blue_Tank my_Blue_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_blue), .game_reset(game_reset), .blue_dir_wire(blue_dir_wire), .redX(redX), .redY(redY), .hit_reset(hit_reset), .rb_hit_blue(blue_spin), .blueX(blueX), .blueY(blueY), 
+Blue_Tank my_Blue_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_blue), .game_reset(game_reset), .blue_dir_wire(blue_dir_wire), .redX(redX), .redY(redY), .hit_reset(hit_reset), .blueX(blueX), .blueY(blueY), 
 .prev_BX(prev_BX), .prev_BY(prev_BY), .blue_direction(blue_direction), .erase(b_erase));
 
 
-// Red Tank Personalities
+// Red Box Personalities
 wire [9:0] redX;
 wire [9:0] redY;
 wire [9:0] prev_RX;
@@ -154,7 +145,7 @@ wire rdraw;
 wire r_erase;
 
 // red tank module instantiation
-Red_Tank my_Red_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_red), .game_reset(game_reset), .red_dir_wire(red_dir_wire), .blueX(blueX), .blueY(blueY), .hit_reset(hit_reset), .bb_hit_red(red_spin), .redX(redX), .redY(redY), 
+Red_Tank my_Red_Tank(.rst(rst), .clk(clk), .frame_done(frame_done), .step_en_in_main(step_en_in_main_red), .game_reset(game_reset), .red_dir_wire(red_dir_wire), .blueX(blueX), .blueY(blueY), .hit_reset(hit_reset), .redX(redX), .redY(redY), 
 .prev_RX(prev_RX), .prev_RY(prev_RY), .red_direction(red_direction),  .erase(r_erase));
 
 
@@ -164,7 +155,6 @@ reg [9:0] drawX;
 reg [9:0] drawY;
 reg [2:0] tank_frame_cnt;
 reg [2:0] bullet_frame_cnt;
-reg [8:0] spin_frame_cnt;
 reg [2:0] bullet_step_active;
 reg tank_step_active;
 
@@ -217,12 +207,7 @@ reg make_flags;
 reg [9:0] flag_x;
 reg [23:0] flag_color;
 reg hit_reset;
-reg game_over;
-reg backspace_reg;
 
-
-wire spinning = blue_spin | red_spin;
-wire freeze_input = spinning | game_over;
 
 //flag logic
 always @(posedge clk or negedge rst) begin
@@ -230,41 +215,27 @@ always @(posedge clk or negedge rst) begin
 		blue_score <= 3'd0;                          
 		red_score  <= 3'd0;
 		game_reset <= 1'b0;
-		game_over  <= 1'b0;
-		red_spin <= 1'b0;
-		blue_spin <= 1'b0;
 		hit_reset <= 1'b0;
 	end
 	else if(S == INIT) begin
 		blue_score <= 3'd0;
 		red_score  <= 3'd0;
-		red_spin <= 1'b0;
-		blue_spin <= 1'b0;
 		game_reset <= 1'b0;
-		game_over  <= 1'b0;
 		hit_reset <= 1'b0;
 	end
 	else begin
-		if((bb_hit_red || rb_hit_red) && !freeze_input && (blue_score < 3'd4)) begin
+		if((bb_hit_red || rb_hit_red) && (blue_score < 3'd4)) begin
 			blue_score <= blue_score + 3'd1;
-			red_spin <= 1'b1;
+			hit_reset <= 1'b1;
 		end
-		if((bb_hit_blue || rb_hit_blue) && !freeze_input && (red_score < 3'd4)) begin
+		if((bb_hit_blue || rb_hit_blue) && (red_score < 3'd4)) begin
 			red_score <= red_score + 3'd1;
-			blue_spin <= 1'b1;
+			hit_reset <= 1'b1;
 		end
-		if(spinning && (spin_frame_cnt == 9'd60)) begin
-			red_spin <= 1'b0;
-			blue_spin <= 1'b0;
-			if(red_score == 3'd4 || blue_score == 3'd4)
-				game_over <= 1'b1;
-			else
-				hit_reset <= 1'b1;
-		end
-		if(game_over && backspace_reg)
-			game_reset <= 1'b1;
 		if(S == SOFT_RST && xcoor == 10'd157 && ycoor == 10'd117)
 			hit_reset <= 1'b0;
+		if(blue_score > 3'd3 || red_score > 3'd3)
+			game_reset <= 1'b1;
 	end
 end
 
@@ -278,8 +249,6 @@ always @(*) begin
 		3'd3: begin flag_x = 10'd149; flag_color = (fdraw && (red_score  >= 3'd1)) ? 24'hED0909 : 24'hF7D88F; end
 		3'd4: begin flag_x = 10'd142; flag_color = (fdraw && (red_score  >= 3'd2)) ? 24'hED0909 : 24'hF7D88F; end
 		3'd5: begin flag_x = 10'd135; flag_color = (fdraw && (red_score  >= 3'd3)) ? 24'hED0909 : 24'hF7D88F; end
-		3'd6: begin flag_x = 10'd26; 	flag_color = (fdraw && (blue_score == 3'd4)) ? 24'hFEAE34 : 24'hF7D88F; end // these award a gold flag so the players 
-		3'd7:	begin flag_x = 10'd128; flag_color = (fdraw && (red_score == 3'd4)) 	? 24'hFEAE34 : 24'hF7D88F; end // can tell who is the winner.
 		default: begin flag_x = 10'd5; flag_color = 24'hF7D88F; end
 	endcase
 end
@@ -376,31 +345,30 @@ parameter
 	WAIT_MOVE_2 = 8'd23,
 	WAIT_MOVE_3 = 8'd24,
 	WAIT_MOVE_4 = 8'd25,
-	SPIN 			= 8'd33,
 	PATIENCE = 8'd26;
 
 // Blue Bullet Movements
 reg blue_bullet_reg;
 reg blue_bullet_pending;
-assign blue_bullet_wire = freeze_input ? 1'b0 : (blue_bullet_reg | blue_bullet_pending);
+assign blue_bullet_wire = blue_bullet_reg | blue_bullet_pending;
 
 // Red Bullet Movements
 reg red_bullet_reg;
 reg red_bullet_pending;
-assign red_bullet_wire = freeze_input ? 1'b0 : (red_bullet_reg | red_bullet_pending);
+assign red_bullet_wire = red_bullet_reg | red_bullet_pending;
 
 	
 // Blue Tank Movements
 reg [3:0] blue_dir_reg;
 reg blue_turn_cw_pending;
 reg blue_turn_ccw_pending;
-assign blue_dir_wire = freeze_input ? 4'd0 : {blue_dir_reg[3] | blue_turn_cw_pending, blue_dir_reg[2] | blue_turn_ccw_pending, blue_dir_reg[1:0]};
+assign blue_dir_wire = {blue_dir_reg[3] | blue_turn_cw_pending, blue_dir_reg[2] | blue_turn_ccw_pending, blue_dir_reg[1:0]};
 
 // Red Tank Movements
 reg [3:0] red_dir_reg;
 reg red_turn_cw_pending;
 reg red_turn_ccw_pending;
-assign red_dir_wire = freeze_input ? 4'd0 : {red_dir_reg[3] | red_turn_cw_pending, red_dir_reg[2] | red_turn_ccw_pending, red_dir_reg[1:0]};
+assign red_dir_wire = {red_dir_reg[3] | red_turn_cw_pending, red_dir_reg[2] | red_turn_ccw_pending, red_dir_reg[1:0]};
 
 
 // ps2 keyboard
@@ -431,7 +399,6 @@ always @(posedge clk or negedge rst) begin
 		blue_bullet_pending <= 1'b0;
 		red_bullet_reg <= 1'b0;
 		red_bullet_pending <= 1'b0;
-		backspace_reg <= 1'b0;
 		key_handled <= 1'b0;
 		ignore_next <= 1'b0;
 	end
@@ -467,7 +434,6 @@ always @(posedge clk or negedge rst) begin
 					8'h4B : red_dir_reg[3]  <= 1'b0; // L released
 					8'h24 : blue_bullet_reg <= 1'b0; // E released
 					8'h44 : red_bullet_reg  <= 1'b0; // O released
-					8'h66 : backspace_reg   <= 1'b0; // Backspace released
 				endcase
 			end
 			// Valid, fresh key press
@@ -503,7 +469,6 @@ always @(posedge clk or negedge rst) begin
 						red_bullet_reg     <= 1'b1; // O -> red tank fire
 						red_bullet_pending <= 1'b1;
 					end
-					8'h66 : backspace_reg <= 1'b1; // Backspace -> reset after game over
 				endcase
 			end
 		end
@@ -570,18 +535,6 @@ begin
 					end
 		BB_CLEANUP: NS = RB_CLEANUP;
 		RB_CLEANUP: NS = BLUE_DRAW;
-		SPIN: begin
-			if (frame_done == 1'b1) begin
-				if(spin_frame_cnt == 8'd180 && hit_reset == 1'b1) // tank spins for 3 seconds upon hit
-					NS = SOFT_RST;
-				else if(spin_frame_cnt == 8'd180 && game_reset == 1'b1)
-					NS = INIT;
-				else
-					NS = BLUE_DRAW;
-			end
-			else
-				NS = SPIN;
-		end
 		SOFT_RST: begin
 			if(xcoor == 10'd157 && ycoor == 10'd117)
 				NS = PATIENCE;
@@ -604,12 +557,10 @@ begin
 		WAIT_MOVE_4: NS = BB_CLEANUP;
 		PATIENCE: 
 		begin
-			if(frame_done == 1'b1 && game_reset == 1'b1) // resets the game when Backspace is pressed after score reaches 4
-				NS = INIT;
-			else if(game_over == 1'b1)
-				NS = PATIENCE; // freeze game on final screen with gold flag
-			else if(frame_done == 1'b0)
+			if(frame_done == 1'b0)
 				NS = WAIT_MOVE;
+			else if(frame_done == 1'b1 && game_reset == 1'b1) // resets the game when the score reaches 4.
+				NS = INIT;
 			else if(frame_done == 1'b1 && hit_reset == 1'b1)
 				NS = SOFT_RST;
 			else
@@ -640,7 +591,6 @@ begin
 		bullet_en_in_main_red <= 1'b0;
 		tank_frame_cnt <= 3'd0;
 		bullet_frame_cnt <= 3'd0;
-		spin_frame_cnt <= 9'd0;
 		tank_step_active <= 1'b0;
 		the_vga_draw_frame_write_mem_address <= 15'd0;
 		the_vga_draw_frame_write_mem_data <= 24'd0;
@@ -668,7 +618,6 @@ begin
 				bullet_en_in_main_red <= 1'b0;
 				tank_frame_cnt <= 3'd0;
 				bullet_frame_cnt <= 3'd0;
-				spin_frame_cnt <= 9'd0;
 				tank_step_active <= 1'b0;
 				the_vga_draw_frame_write_mem_address <= 15'd0;
 				the_vga_draw_frame_write_mem_data <= 24'd0;
@@ -1486,7 +1435,7 @@ begin
 								drawY <= drawY + 1'b1;
 							else begin
 								drawY <= 10'd0;
-								if(flag_idx < 3'd7)
+								if(flag_idx < 3'd5)
 									flag_idx <= flag_idx + 3'd1;
 								else begin
 									make_flags <= 1'b1;
@@ -1498,8 +1447,6 @@ begin
 					end
 					else
 						the_vga_draw_frame_write_a_pixel <= 1'b0;
-				end
-				SPIN: begin
 				end
 				WAIT_MOVE:
 				begin
@@ -1559,10 +1506,6 @@ begin
 					begin
 						tank_frame_cnt <= (tank_frame_cnt == TANK_FRAME_DIV) ? 3'd0 : tank_frame_cnt + 3'd1;
 						bullet_frame_cnt <= (bullet_frame_cnt == BULLET_FRAME_DIV) ? 3'd0 : bullet_frame_cnt + 3'd1;
-						if(spinning)
-							spin_frame_cnt <= (spin_frame_cnt == 9'd60) ? 9'd0 : spin_frame_cnt + 9'd1;
-						else
-							spin_frame_cnt <= 9'd0;
 					end
 				end
 		endcase
