@@ -1,4 +1,4 @@
-module Blue_Tank(input rst, input clk,  input wire frame_done, input step_en_in_main, input game_reset, input [3:0] blue_dir_wire, input [9:0]redX, input [9:0]redY, input hit_reset, output reg [9:0]blueX, output reg [9:0]blueY,
+module Blue_Tank(input rst, input clk,  input wire frame_done, input step_en_in_main, input game_reset, input [3:0] blue_dir_wire, input [9:0]redX, input [9:0]redY, input hit_reset, input rb_hit_blue, output reg [9:0]blueX, output reg [9:0]blueY,
 output reg [9:0]prev_BX, output reg [9:0]prev_BY, output wire[3:0] blue_direction, output wire erase);
 
 
@@ -159,6 +159,11 @@ always @ (posedge clk or negedge rst) begin
 					prev_BY <= blueY;
 					key_sel_counter <= 3'd0;
 				end
+				if(rb_hit_blue)
+					if(blue_direction_reg >= 4'd7)
+						blue_direction_reg <= 4'b0;
+					else
+						blue_direction_reg <= blue_direction_reg + 4'd1;
 			end
 			MOVE: begin
 				if( (blue_dir_wire[1] == 1'b1) &&

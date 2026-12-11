@@ -1,4 +1,4 @@
-module Red_Tank(input rst, input clk, input frame_done, input step_en_in_main, input game_reset, input [3:0]red_dir_wire, input [9:0]blueX, input [9:0]blueY, input hit_reset, output reg [9:0]redX, output reg [9:0]redY,
+module Red_Tank(input rst, input clk, input frame_done, input step_en_in_main, input game_reset, input [3:0]red_dir_wire, input [9:0]blueX, input [9:0]blueY, input hit_reset, input bb_hit_red, output reg [9:0]redX, output reg [9:0]redY,
 output reg [9:0]prev_RX, output reg [9:0]prev_RY, output wire [3:0] red_direction, output wire erase);
 
 
@@ -155,6 +155,11 @@ always @ (posedge clk or negedge rst) begin
 					prev_RY <= redY;
 					key_sel_counter <= 3'd0;
 				end
+				if(bb_hit_red)
+					if(red_direction_reg >= 4'd7)
+						red_direction_reg <= 4'd0;
+					else
+						red_direction_reg <= red_direction_reg + 4'd1;
 			end
 			MOVE: begin
 				if( (red_dir_wire[1] == 1'b1) &&
